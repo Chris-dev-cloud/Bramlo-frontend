@@ -1,0 +1,3546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bramlo, a product of Vesus Technologies — the next generation of African digital retail. Shop, book and discover across Africa.">
+<meta name="theme-color" content="#140b1d">
+<title>Bramlo — African Digital Marketplace</title>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<style>
+/* ============================================================
+   Bramlo — single consolidated theme
+   Palette: deep plum ground, amber action, teal accent, berry tag
+   ============================================================ */
+:root{
+  --ink:#140b1d;
+  --surface:#1e1229;
+  --surface-2:#251832;
+  --surface-3:#30203c;
+  --line:#3a2947;
+  --line-soft:#4a3557;
+  --text:#f5efe5;
+  --muted:#b8aebf;
+  --amber:#ff9d24;
+  --amber-soft:#ffb24b;
+  --teal:#16a6a1;
+  --teal-text:#3fd6cf;
+  --berry:#c4146a;
+  --radius:18px;
+  --shadow:0 14px 35px #07040b66;
+  --shadow-lg:0 24px 60px #07040b99;
+  --max:1240px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--text);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+body.no-scroll{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.02em}
+p{margin:0}
+
+:focus-visible{outline:3px solid var(--teal-text);outline-offset:3px;border-radius:6px}
+
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:200;
+  background:var(--amber);color:#1a130e;padding:12px 18px;font-weight:800;border-radius:0 0 10px 0;
+}
+.skip-link:focus{left:0}
+
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:22px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- announcement ---------- */
+.announcement{
+  background:#0d0715;color:var(--text);text-align:center;
+  padding:10px 16px;font-size:12px;letter-spacing:.04em;
+  border-bottom:1px solid #241634;
+}
+.announcement strong{color:var(--amber-soft)}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:40;
+  background:#170d21f2;
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar{display:flex;align-items:center;gap:18px;padding:14px 0}
+.brand{font-size:25px;font-weight:900;letter-spacing:-1.4px;white-space:nowrap}
+.brand span{color:var(--teal-text)}
+.search{flex:1;min-width:0}
+.search input{
+  width:100%;border:1px solid var(--line-soft);border-radius:999px;
+  padding:12px 18px;background:var(--surface-3);color:var(--text);outline:none;
+  transition:border-color .18s,box-shadow .18s;
+}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #16a6a133}
+.actions{display:flex;gap:9px;align-items:center}
+.currency-field{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.currency-field select{
+  border:1px solid var(--line-soft);border-radius:999px;padding:9px 10px;
+  background:var(--surface-3);color:var(--text);max-width:132px;
+}
+.btn,.cart-btn{
+  border:1px solid var(--line-soft);background:var(--surface-3);color:var(--text);
+  border-radius:999px;padding:11px 15px;font-size:13px;font-weight:700;
+  transition:background .18s,border-color .18s,transform .18s;
+}
+.btn:hover{border-color:var(--teal);background:#3a2748}
+.cart-btn{background:var(--amber);color:#1a130e;border-color:var(--amber);font-weight:800}
+.cart-btn:hover{background:#ffb04a}
+.count{
+  background:#1a130e;color:var(--amber);border-radius:99px;
+  padding:1px 7px;margin-left:5px;font-size:11px;font-weight:900;
+  display:inline-block;min-width:20px;text-align:center;
+}
+
+/* ---------- nav ---------- */
+.nav{background:var(--surface);border-bottom:1px solid var(--line)}
+.nav-inner{
+  display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 44px),transparent 100%);
+  mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 44px),transparent 100%);
+}
+.nav-inner::-webkit-scrollbar{height:6px}
+.nav-inner::-webkit-scrollbar-thumb{background:var(--line-soft);border-radius:99px}
+.nav a{
+  white-space:nowrap;font-size:13px;font-weight:600;color:#d6c9dc;
+  padding:8px 12px;border-radius:999px;transition:background .18s,color .18s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--surface-3);color:var(--amber-soft)}
+
+/* ---------- hero ---------- */
+.hero{margin:26px auto 0}
+.hero-box{
+  position:relative;overflow:hidden;
+  background:linear-gradient(112deg,#1a0f26 8%,#2c1a3a 56%,#4a2518 100%);
+  border:1px solid var(--line);
+  border-radius:26px;color:var(--text);
+  min-height:380px;padding:52px 6%;
+  display:flex;align-items:center;
+}
+.hero-box::after{
+  content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+  right:-90px;top:-110px;pointer-events:none;
+  background:radial-gradient(circle,#ff9d2455,#ff9d2400 68%);
+}
+.hero-copy{max-width:580px;position:relative;z-index:1}
+.eyebrow{
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--amber-soft);font-weight:800;
+}
+.hero h1{font-size:clamp(40px,6vw,70px);line-height:.98;letter-spacing:-3px;margin:14px 0}
+.hero h1 em{font-style:normal;color:var(--teal-text)}
+.hero p{color:#cfc4d4;line-height:1.7;max-width:470px;font-size:15px}
+.primary{
+  display:inline-block;background:var(--amber);color:#1a130e;
+  padding:14px 22px;border-radius:999px;font-weight:800;margin-top:18px;border:0;
+  transition:background .18s,transform .18s;
+}
+.primary:hover{background:#ffb04a;transform:translateY(-1px)}
+.hero-stamp{
+  position:absolute;right:8%;top:26%;z-index:1;
+  background:#2b1a36;border:1px solid #574267;border-radius:22px;
+  padding:24px 28px;transform:rotate(5deg);box-shadow:var(--shadow-lg);
+  text-align:center;
+}
+.hero-stamp .big{
+  font-size:52px;font-weight:900;letter-spacing:-3px;color:var(--amber);line-height:1;
+}
+.hero-stamp small{
+  display:block;color:#ddd3e2;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;margin-top:6px;
+}
+
+/* ---------- benefits ---------- */
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px auto}
+.benefit{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;
+  padding:16px;display:flex;align-items:center;gap:12px;
+}
+.benefit .emoji{font-size:22px;line-height:1}
+.benefit b{font-size:12px;display:block}
+.benefit small{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+
+/* ---------- sections ---------- */
+.section{margin:52px auto}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(24px,3vw,30px)}
+.section-head p{margin-top:7px;color:var(--muted);font-size:13px;max-width:640px}
+
+/* ---------- categories ---------- */
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.category{
+  display:flex;gap:12px;align-items:center;padding:16px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:15px;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.category:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:var(--shadow)}
+.cat-icon{
+  width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:#3b2345;
+  display:grid;place-items:center;font-size:22px;
+}
+.category b{font-size:12px;display:block}
+.category small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+
+/* ---------- filters ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filter{
+  border:1px solid var(--line-soft);background:var(--surface-3);color:var(--text);
+  border-radius:999px;padding:9px 14px;font-size:12px;font-weight:700;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.filter:hover{border-color:var(--teal)}
+.filter.active,.filter[aria-pressed="true"]{background:var(--teal);color:#0b1a1a;border-color:var(--teal)}
+
+/* ---------- product grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.product{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.product:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#4d3660}
+.prod-image{
+  height:190px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#352540,#2a1c36);
+}
+.prod-image img{width:100%;height:100%;object-fit:cover}
+.tag{
+  position:absolute;top:11px;left:11px;background:var(--berry);color:#fff;
+  padding:5px 9px;border-radius:999px;font-size:10px;font-weight:800;
+  letter-spacing:.02em;max-width:calc(100% - 22px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.prod-info{padding:14px;display:flex;flex-direction:column;flex:1}
+.prod-category{font-size:10px;color:#c9bcd2;letter-spacing:.1em;text-transform:uppercase}
+.prod-info h3{font-size:14px;margin:7px 0}
+.prod-desc{font-size:11px;color:var(--muted);min-height:30px;line-height:1.45}
+.price-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px}
+.price{font-weight:800;font-size:15px}
+.add{
+  width:38px;height:38px;flex:0 0 38px;border:0;background:var(--surface-3);color:var(--text);
+  border-radius:50%;font-size:22px;line-height:1;
+  transition:background .18s,color .18s;
+}
+.add:hover:not(:disabled){background:var(--amber);color:#1a130e}
+.add:disabled{opacity:.4;cursor:not-allowed}
+.stock{font-size:10px;color:var(--muted);margin-top:8px}
+.stock.low{color:#ffb08a}
+.no-products{
+  grid-column:1/-1;text-align:center;padding:44px 20px;color:var(--muted);
+  border:1px dashed var(--line-soft);border-radius:16px;font-size:13px;
+}
+
+/* ---------- feature banner ---------- */
+.feature-banner{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:20px;
+  padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;
+}
+.feature-banner h2{font-size:26px}
+.feature-banner p{color:var(--muted);font-size:13px;margin-top:6px}
+.feature-banner a{
+  background:var(--amber);color:#1a130e;border-radius:999px;padding:12px 18px;
+  font-weight:800;white-space:nowrap;
+}
+
+/* ---------- newsletter ---------- */
+.newsletter{background:#0d0715;color:var(--text);text-align:center;padding:48px 20px;margin-top:56px;border-top:1px solid var(--line)}
+.newsletter h2{font-size:29px}
+.newsletter p{font-size:13px;color:var(--muted);margin-top:8px}
+.newsletter-form{
+  max-width:460px;margin:20px auto 0;background:var(--surface-3);
+  border:1px solid var(--line-soft);border-radius:999px;padding:5px;display:flex;gap:4px;
+}
+.newsletter-form input{
+  flex:1;min-width:0;border:0;outline:0;padding:10px 14px;border-radius:999px;
+  background:transparent;color:var(--text);
+}
+.newsletter-form input::placeholder{color:var(--muted)}
+.newsletter-form button{
+  border:0;background:var(--amber);color:#1a130e;padding:10px 18px;
+  border-radius:999px;font-weight:800;white-space:nowrap;
+}
+
+/* ---------- footer ---------- */
+.footer{
+  display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  padding:34px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--line);
+}
+.footer .brand{font-size:20px;color:var(--text)}
+.footer p{margin-top:8px}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.footer-links a:hover{color:var(--amber-soft)}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:#2b1a36;color:var(--text);border:1px solid var(--line-soft);
+  padding:12px 18px;border-radius:99px;z-index:120;font-size:13px;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  max-width:calc(100vw - 32px);text-align:center;box-shadow:var(--shadow-lg);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- overlays / drawers ---------- */
+.overlay{
+  position:fixed;inset:0;background:#000000b3;z-index:60;
+  display:none;justify-content:flex-end;
+}
+.overlay.open{display:flex}
+.drawer{
+  background:var(--surface);width:min(480px,100%);height:100%;overflow:auto;
+  padding:22px;box-shadow:-15px 0 40px #0006;border-left:1px solid var(--line);
+}
+.drawer-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-bottom:1px solid var(--line);padding-bottom:14px;
+}
+.drawer-head h2{font-size:20px}
+.close{
+  border:0;background:var(--surface-3);color:var(--text);font-size:24px;line-height:1;
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:0 0 38px;
+}
+.close:hover{background:var(--berry);color:#fff}
+
+.cart-items{padding:12px 0}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.cart-item img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--surface-3);flex:0 0 64px}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-info strong{display:block;font-size:13px}
+.cart-item-info small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:7px;margin-top:7px}
+.qty button{
+  border:1px solid var(--line-soft);background:var(--surface-3);color:var(--text);
+  width:28px;height:27px;border-radius:7px;line-height:1;
+}
+.qty button:hover{background:var(--teal);color:#0b1a1a;border-color:var(--teal)}
+.qty .qty-remove:hover{background:var(--berry);color:#fff;border-color:var(--berry)}
+.total{display:flex;justify-content:space-between;padding:16px 0;font-weight:800;font-size:18px;border-top:1px solid var(--line)}
+.checkout-options{border-top:1px solid var(--line);padding-top:16px}
+.checkout-options h3{font-size:14px;margin-bottom:4px}
+.pay-choice{
+  display:flex;align-items:center;gap:10px;border:1px solid var(--line-soft);
+  background:var(--surface-3);padding:12px;border-radius:12px;margin:8px 0;
+  cursor:pointer;font-size:13px;
+}
+.pay-choice:hover{border-color:var(--teal)}
+.pay-choice input{accent-color:var(--amber);width:16px;height:16px;flex:0 0 16px}
+.pay-btn,.social-order{
+  width:100%;border:0;border-radius:12px;padding:14px;font-weight:800;margin-top:9px;
+}
+.pay-btn{background:var(--amber);color:#1a130e}
+.pay-btn:hover{background:#ffb04a}
+.social-order{background:var(--surface-3);color:var(--text);border:1px solid var(--line-soft)}
+.social-order:hover{border-color:var(--teal)}
+.small-note{font-size:11px;color:var(--muted);line-height:1.55;text-align:center;margin-top:10px}
+
+/* ---------- account / admin ---------- */
+.admin-overlay{align-items:center;justify-content:center;padding:15px}
+.admin-box{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:22px;width:min(700px,100%);max-height:90vh;overflow:auto;
+}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.admin-form input,.admin-form select,.admin-form textarea{
+  width:100%;border:1px solid var(--line-soft);padding:11px;border-radius:9px;
+  background:var(--surface-3);color:var(--text);
+}
+.admin-form input::placeholder,.admin-form textarea::placeholder{color:var(--muted)}
+.admin-form button{
+  grid-column:1/-1;border:0;background:var(--amber);color:#1a130e;
+  border-radius:10px;padding:12px;font-weight:800;
+}
+.admin-form button:disabled{opacity:.55;cursor:not-allowed}
+.admin-list{margin-top:14px}
+.admin-row{
+  display:flex;justify-content:space-between;gap:10px;align-items:center;
+  border-bottom:1px solid var(--line);padding:10px 0;font-size:13px;flex-wrap:wrap;
+}
+.admin-row button{
+  border:1px solid var(--line-soft);background:var(--surface-3);color:var(--text);
+  border-radius:7px;padding:6px 10px;font-size:12px;
+}
+.admin-row button:hover{border-color:var(--teal)}
+.disclaimer{
+  background:#3c2a27;border:1px solid #6b493b;color:#f3d9c6;
+  border-radius:10px;padding:12px;font-size:12px;margin:10px 0;line-height:1.55;
+}
+.disclaimer.error{background:#3d1a1f;border-color:#7d2f3a;color:#ffc9d1}
+.hidden{display:none!important}
+
+/* ---------- kitchen ---------- */
+.kitchen-intro{
+  background:linear-gradient(120deg,#241914,#493022);color:#fff;border-radius:22px;
+  padding:30px;margin-bottom:22px;display:flex;justify-content:space-between;
+  gap:20px;align-items:center;border:1px solid var(--line);
+}
+.kitchen-intro h2{font-size:clamp(24px,3vw,30px);margin:7px 0}
+.kitchen-intro p{color:#e6d7ce;max-width:640px;line-height:1.65;font-size:13px}
+.kitchen-kicker{color:var(--amber-soft);font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.recipe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.recipe-card{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:17px;
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s,border-color .2s;
+}
+.recipe-card:hover{transform:translateY(-3px);border-color:var(--teal)}
+.recipe-photo{height:185px;position:relative;background:linear-gradient(135deg,#352540,#2a1c36)}
+.recipe-photo img{width:100%;height:100%;object-fit:cover}
+.recipe-photo span{
+  position:absolute;left:12px;top:12px;background:#1a0f26e6;color:var(--text);
+  border:1px solid var(--line-soft);border-radius:99px;padding:6px 10px;font-size:10px;font-weight:800;
+}
+.recipe-body{padding:16px;display:flex;flex-direction:column;flex:1}
+.recipe-body h3{margin:5px 0 7px;font-size:18px}
+.recipe-body p{font-size:12px;color:var(--muted);line-height:1.5;min-height:36px}
+.recipe-meta{display:flex;gap:14px;flex-wrap:wrap;color:#cfc4d4;font-size:11px;margin:12px 0}
+.recipe-actions{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.recipe-actions button,.recipe-detail button{
+  border:0;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:800;
+}
+.recipe-view{background:var(--surface-3);color:var(--text);border:1px solid var(--line-soft)!important}
+.recipe-view:hover{border-color:var(--teal)!important}
+.recipe-shop{background:#ffeadf;color:#5b2b14}
+.recipe-shop:hover{background:#ffd9c4}
+.kitchen-tools{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
+.kitchen-tool{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.kitchen-tool h3{margin:0 0 8px;font-size:16px}
+.kitchen-tool p{font-size:12px;color:var(--muted);line-height:1.55}
+.kitchen-tool input{
+  width:100%;border:1px solid var(--line-soft);border-radius:9px;padding:10px;
+  margin:7px 0;background:var(--surface-3);color:var(--text);
+}
+.recipe-overlay{align-items:center;justify-content:center;padding:18px}
+.recipe-detail{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:22px;width:min(780px,100%);max-height:92vh;overflow:auto;
+}
+.recipe-detail-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.recipe-detail h2{margin:5px 0 10px;font-size:26px}
+.recipe-detail img{width:100%;height:230px;object-fit:cover;border-radius:13px;background:var(--surface-3)}
+.recipe-detail-cols{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;margin-top:16px}
+.recipe-detail li{font-size:13px;line-height:1.65;margin:5px 0}
+.recipe-detail h3{font-size:14px;margin-bottom:6px}
+.recipe-detail ul,.recipe-detail ol{padding-left:20px;margin:0}
+.serving-control{display:flex;align-items:center;gap:10px;margin:14px 0}
+.serving-control button{
+  background:var(--surface-3);border:1px solid var(--line-soft);color:var(--text);
+  width:32px;height:32px;border-radius:8px;font-size:16px;line-height:1;
+}
+.serving-control button:hover{background:var(--teal);color:#0b1a1a}
+.serving-control strong{min-width:24px;text-align:center}
+.timer-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.timer-controls button{background:var(--surface-3);color:var(--text);border:1px solid var(--line-soft);border-radius:9px;padding:9px 14px;font-weight:700;font-size:12px}
+.timer-controls button:hover{border-color:var(--teal)}
+.timer-display{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;margin:10px 0;letter-spacing:-1px}
+.vendor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vendor-card{background:var(--surface-2);border:1px solid var(--line);border-radius:15px;padding:16px}
+.vendor-card h3{margin:5px 0;font-size:16px}
+.vendor-card p{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px}
+.vendor-card button{
+  border:0;background:var(--surface-3);color:var(--text);border:1px solid var(--line-soft);
+  border-radius:9px;padding:10px 12px;font-weight:700;font-size:12px;margin-top:10px;
+}
+.vendor-card button:hover{border-color:var(--teal)}
+.kitchen-note{font-size:11px;color:var(--muted);line-height:1.55;margin-top:12px}
+
+/* ---------- business hub ---------- */
+.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.hub-card{background:var(--surface-2);border:1px solid var(--line);border-radius:17px;padding:20px}
+.hub-card .hub-icon{
+  width:46px;height:46px;display:grid;place-items:center;border-radius:14px;
+  background:#3b2345;font-size:23px;margin-bottom:12px;
+}
+.hub-card h3{margin:4px 0 9px;font-size:18px}
+.hub-card p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.hub-card a,.hub-card button{
+  display:inline-block;border:0;border-radius:10px;padding:11px 14px;
+  background:var(--surface-3);color:var(--text);border:1px solid var(--line-soft);
+  font-weight:700;font-size:12px;
+}
+.hub-card a:hover,.hub-card button:hover{border-color:var(--teal)}
+.hub-highlight{
+  background:linear-gradient(120deg,#211b1e,#4a261b);color:#fff;border-radius:22px;
+  padding:28px;margin-bottom:18px;border:1px solid var(--line);
+}
+.hub-highlight p{color:#d8d1d4;line-height:1.65;font-size:14px;max-width:740px}
+.hub-highlight h2{margin:8px 0;font-size:clamp(24px,3vw,30px)}
+.group-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.group-form input,.group-form select,.group-form textarea{
+  width:100%;border:1px solid var(--line-soft);border-radius:10px;padding:11px;
+  background:var(--surface-3);color:var(--text);
+}
+.group-form input::placeholder,.group-form textarea::placeholder{color:var(--muted)}
+.group-form textarea{grid-column:1/-1;min-height:78px;resize:vertical}
+.group-form button{
+  grid-column:1/-1;background:var(--amber);color:#1a130e;border:0;border-radius:10px;
+  padding:12px;font-weight:800;
+}
+.group-form button:disabled{opacity:.6;cursor:not-allowed}
+.group-request{
+  background:var(--surface-3);border:1px solid var(--line-soft);border-radius:12px;
+  padding:13px;margin-top:10px;font-size:13px;line-height:1.5;
+}
+.group-request small{color:var(--muted);display:block;margin-top:5px}
+.group-request .filter{margin-top:9px;padding:7px 12px}
+
+/* ---------- gap solutions ---------- */
+.gap-intro{
+  background:linear-gradient(120deg,#180d22,#30203b 62%,#4a2518);
+  border:1px solid var(--line-soft);border-radius:22px;padding:30px;
+  margin-bottom:18px;color:var(--text);
+}
+.gap-intro h2{font-size:clamp(24px,4vw,36px);margin:9px 0}
+.gap-intro p{max-width:780px;color:#d8d1d4;font-size:14px;line-height:1.7}
+.gap-kicker{color:var(--amber-soft);font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:800}
+.gap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gap-card{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:17px;
+  padding:18px;transition:transform .2s,border-color .2s;
+}
+.gap-card:hover{transform:translateY(-3px);border-color:var(--teal)}
+.gap-icon{
+  width:45px;height:45px;border-radius:14px;background:#3b2345;
+  display:grid;place-items:center;font-size:22px;margin-bottom:11px;
+}
+.gap-card h3{font-size:16px;margin:4px 0 8px}
+.gap-card p{font-size:12px;line-height:1.6;color:var(--muted);margin-bottom:12px}
+.gap-card .gap-solution{
+  border-top:1px solid var(--line);padding-top:11px;font-size:11px;
+  line-height:1.6;color:#f0dfd0;
+}
+.gap-card .gap-solution strong{color:var(--amber-soft)}
+.gap-roadmap{margin-top:17px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gap-phase{background:var(--surface-3);border:1px solid var(--line);border-radius:15px;padding:17px}
+.gap-phase small{color:var(--amber-soft);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:10px}
+.gap-phase h3{margin:7px 0;font-size:15px}
+.gap-phase p{font-size:12px;line-height:1.55;color:#d4c5d7}
+.gap-footnote{font-size:11px;color:var(--muted);margin-top:14px;line-height:1.65}
+
+/* ---------- product detail ---------- */
+.product-detail-overlay{align-items:center;justify-content:center;padding:18px}
+.product-detail{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  width:min(1080px,100%);max-height:92vh;overflow:auto;box-shadow:var(--shadow-lg);
+}
+.pd-head{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:14px 20px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:var(--surface);z-index:3;border-radius:20px 20px 0 0;
+}
+.pd-crumb{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.pd-body{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;padding:22px}
+.gallery-main{
+  position:relative;border-radius:14px;overflow:hidden;
+  background:linear-gradient(135deg,#352540,#2a1c36);aspect-ratio:4/3;
+}
+.gallery-main img{width:100%;height:100%;object-fit:cover}
+.gallery-nav{
+  position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;
+  border-radius:50%;border:0;background:#140b1dcc;color:#fff;font-size:17px;
+  display:grid;place-items:center;backdrop-filter:blur(6px);transition:background .18s,color .18s;
+}
+.gallery-nav:hover{background:var(--amber);color:#1a130e}
+.gallery-nav.prev{left:10px}
+.gallery-nav.next{right:10px}
+.gallery-count{
+  position:absolute;right:10px;bottom:10px;background:#140b1dcc;color:#fff;
+  font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;
+}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.thumb{
+  border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;
+  background:var(--surface-3);aspect-ratio:1;opacity:.6;
+  transition:opacity .18s,border-color .18s;
+}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb:hover{opacity:1}
+.thumb[aria-current="true"]{border-color:var(--amber);opacity:1}
+.pd-cat{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-text);font-weight:800}
+.pd-info h2{font-size:26px;margin:7px 0 8px}
+.pd-price{font-size:28px;font-weight:900;margin:12px 0 4px;letter-spacing:-.02em}
+.pd-price small{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.pd-rating{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:14px;flex-wrap:wrap}
+.stars{display:inline-flex;gap:1px;color:var(--amber);font-size:14px;letter-spacing:1px}
+.stars .off{color:#5a4568}
+.pd-desc{font-size:13px;line-height:1.7;color:#d9cfdd;margin:12px 0}
+.pd-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pd-chip{
+  font-size:11px;font-weight:700;padding:6px 11px;border-radius:99px;
+  background:var(--surface-3);border:1px solid var(--line-soft);color:#d6c9dc;
+}
+.pd-chip.ok{color:#7ff0c4;border-color:#1f6b52}
+.pd-chip.low{color:#ffb08a;border-color:#7a4a2a}
+.pd-chip.out{color:#ff9aa8;border-color:#7a2a3a}
+.pd-buy{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.qty-picker{
+  display:flex;align-items:center;border:1px solid var(--line-soft);
+  border-radius:99px;overflow:hidden;background:var(--surface-3);
+}
+.qty-picker button{width:38px;height:42px;border:0;background:transparent;color:var(--text);font-size:17px;line-height:1}
+.qty-picker button:hover{background:var(--teal);color:#0b1a1a}
+.qty-picker span{min-width:34px;text-align:center;font-weight:800;font-size:14px}
+.pd-add{
+  flex:1;min-width:180px;border:0;border-radius:99px;padding:13px 20px;
+  font-weight:900;font-size:14px;background:var(--amber);color:#1a130e;
+  transition:background .18s;
+}
+.pd-add:hover:not(:disabled){background:#ffb04a}
+.pd-add:disabled{opacity:.45;cursor:not-allowed}
+.pd-note{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.6}
+
+/* ---------- reviews ---------- */
+.pd-reviews{border-top:1px solid var(--line);padding:22px}
+.pd-reviews h3{font-size:18px;margin-bottom:14px}
+.review-summary{
+  display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;
+  padding:18px;margin-bottom:18px;
+}
+.review-score{text-align:center;min-width:96px}
+.review-score .big{font-size:40px;font-weight:900;line-height:1}
+.review-score small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.bars{display:grid;gap:5px}
+.bar-row{display:grid;grid-template-columns:34px 1fr 34px;gap:9px;align-items:center;font-size:11px;color:var(--muted)}
+.bar{height:7px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber);border-radius:99px}
+.review-list{display:grid;gap:12px}
+.review{background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:15px}
+.review-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:7px}
+.review-who{display:flex;gap:10px;align-items:center;min-width:0}
+.avatar{
+  width:34px;height:34px;border-radius:50%;flex:0 0 34px;
+  background:linear-gradient(135deg,var(--teal),var(--berry));
+  display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff;
+}
+.review-who strong{display:block;font-size:13px}
+.review-who small{color:var(--muted);font-size:10px}
+.review h4{font-size:13px;margin:6px 0 4px}
+.review p{font-size:12px;line-height:1.65;color:#d3c8d8}
+.verified{
+  font-size:9px;font-weight:800;color:#7ff0c4;border:1px solid #1f6b52;
+  border-radius:99px;padding:2px 7px;letter-spacing:.05em;text-transform:uppercase;
+  white-space:nowrap;
+}
+.review-form{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.review-form h4{font-size:14px;margin-bottom:12px}
+.review-form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.review-form input,.review-form textarea{
+  width:100%;border:1px solid var(--line-soft);border-radius:9px;padding:10px;
+  background:var(--surface-3);color:var(--text);font-size:13px;
+}
+.review-form textarea{min-height:80px;resize:vertical;margin-top:10px}
+.star-input{display:flex;gap:2px;margin:10px 0;align-items:center}
+.star-input button{border:0;background:transparent;font-size:24px;line-height:1;color:#5a4568;padding:0 2px}
+.star-input button.on{color:var(--amber)}
+.star-input span{font-size:11px;color:var(--muted);margin-left:8px}
+.review-form button[type="submit"]{
+  border:0;border-radius:99px;padding:11px 20px;font-weight:900;font-size:13px;
+  background:var(--teal);color:#0b1a1a;margin-top:12px;
+}
+.review-form button[type="submit"]:hover{background:var(--teal-text)}
+.review-empty{
+  font-size:12px;color:var(--muted);padding:16px;border:1px dashed var(--line-soft);
+  border-radius:12px;text-align:center;
+}
+.prod-link{display:block;color:inherit}
+.prod-link:hover h3,.prod-link:hover{color:var(--amber-soft)}
+.prod-image .prod-link{height:100%}
+
+/* ---------- responsive ---------- */
+@media(max-width:1000px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .categories{grid-template-columns:repeat(3,1fr)}
+  .benefits{grid-template-columns:repeat(2,1fr)}
+  .gap-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-stamp{right:5%}
+}
+@media(max-width:820px){
+  .pd-body{grid-template-columns:1fr;gap:18px;padding:16px}
+  .pd-info h2{font-size:22px}
+  .pd-price{font-size:24px}
+  .review-summary{grid-template-columns:1fr;gap:14px}
+  .review-form .row{grid-template-columns:1fr}
+  .recipe-grid,.vendor-grid,.hub-grid{grid-template-columns:repeat(2,1fr)}
+  .recipe-detail-cols{grid-template-columns:1fr}
+  .kitchen-intro{display:block}
+  .kitchen-tools{grid-template-columns:1fr}
+  .gap-roadmap{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .topbar{flex-wrap:wrap;gap:12px;padding:12px 0}
+  .brand{font-size:22px}
+  .actions{margin-left:auto}
+  .search{order:3;flex-basis:100%}
+  .currency-field span{display:none}
+  .hero-box{min-height:440px;padding:30px 22px;align-items:flex-start}
+  .hero h1{font-size:42px;max-width:320px}
+  .hero p{font-size:13px;max-width:290px}
+  .hero-stamp{right:4%;top:auto;bottom:20px;padding:14px 18px;transform:rotate(-4deg)}
+  .hero-stamp .big{font-size:36px}
+  .benefits{grid-template-columns:repeat(2,1fr)}
+  .benefit{padding:12px;gap:9px}
+  .categories{grid-template-columns:repeat(2,1fr)}
+  .category{padding:12px;gap:9px}
+  .cat-icon{width:38px;height:38px;flex-basis:38px;font-size:19px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .prod-image{height:145px}
+  .prod-info{padding:11px}
+  .prod-info h3{font-size:13px}
+  .section{margin:40px auto}
+  .feature-banner{display:block;padding:22px}
+  .feature-banner a{display:inline-block;margin-top:12px}
+  .admin-form,.group-form{grid-template-columns:1fr}
+  .admin-form button,.group-form textarea,.group-form button{grid-column:auto}
+  .recipe-grid,.vendor-grid,.hub-grid,.gap-grid{grid-template-columns:1fr}
+  .recipe-photo{height:200px}
+  .gap-intro,.kitchen-intro{padding:22px}
+  .recipe-detail img{height:180px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+
+/* ---------- database setup panel ---------- */
+.db-panel{margin-top:18px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);padding:0 15px}
+.db-panel>summary{cursor:pointer;padding:13px 0;font-size:13px;font-weight:700;list-style:none}
+.db-panel>summary::-webkit-details-marker{display:none}
+.db-panel>summary::before{content:"\25B8";display:inline-block;margin-right:8px;transition:transform .18s ease}
+.db-panel[open]>summary::before{transform:rotate(90deg)}
+.db-status{font-size:12px;line-height:1.7;padding:11px 13px;border-radius:10px;background:var(--surface);border:1px solid var(--line);margin-bottom:12px}
+.db-status ul{margin:7px 0 0;padding-left:18px}
+.db-status li{margin:2px 0}
+.db-status.db-ok{border-color:rgba(45,190,150,.5);background:rgba(45,190,150,.09)}
+.db-status.db-bad{border-color:rgba(230,120,120,.5);background:rgba(230,120,120,.09)}
+.db-actions{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.db-sql{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.55;background:var(--surface);color:#d3c8d8;border:1px solid var(--line);border-radius:10px;padding:12px;resize:vertical;min-height:150px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="announcement">WELCOME TO <strong>BRAMLO</strong> — A VESUS TECHNOLOGIES PRODUCT. Shop, book &amp; discover. One marketplace. More possibilities.</div>
+
+<header class="site-header" id="home">
+  <div class="wrap topbar">
+    <a class="brand" href="#home">Nex<span>Afrik</span></a>
+    <div class="search">
+      <label class="sr-only" for="searchInput">Search the marketplace</label>
+      <input id="searchInput" type="search" placeholder="Search products, cars, stays and more…" autocomplete="off">
+    </div>
+    <div class="actions">
+      <label class="currency-field" for="currencySelect">
+        <span>Currency</span>
+        <select id="currencySelect">
+          <option value="GHS">🇬🇭 GHS ₵</option>
+          <option value="NGN">🇳🇬 NGN ₦</option>
+          <option value="ZAR">🇿🇦 ZAR R</option>
+          <option value="KES">🇰🇪 KES KSh</option>
+          <option value="UGX">🇺🇬 UGX USh</option>
+          <option value="TZS">🇹🇿 TZS TSh</option>
+          <option value="RWF">🇷🇼 RWF RF</option>
+          <option value="ZMW">🇿🇲 ZMW ZK</option>
+          <option value="EGP">🇪🇬 EGP E£</option>
+          <option value="MAD">🇲🇦 MAD د.م.</option>
+          <option value="XOF">🇨🇮 XOF CFA</option>
+          <option value="XAF">🇨🇲 XAF CFA</option>
+          <option value="USD">🇺🇸 USD $</option>
+          <option value="GBP">🇬🇧 GBP £</option>
+          <option value="EUR">🇪🇺 EUR €</option>
+        </select>
+      </label>
+      <button class="btn" id="accountOpen" type="button">Account / Vendor</button>
+      <button class="cart-btn" id="cartOpen" type="button" aria-haspopup="dialog">
+        Bag <span class="count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Marketplace categories">
+    <div class="wrap nav-inner">
+      <a href="#products" data-nav="All">All</a>
+      <a href="#products" data-nav="Phones &amp; Tech">Phones &amp; Tech</a>
+      <a href="#products" data-nav="Cars">Cars</a>
+      <a href="#products" data-nav="Car Rentals">Car Rentals</a>
+      <a href="#products" data-nav="Auto Parts">Auto Parts</a>
+      <a href="#products" data-nav="Home Décor">Home Décor</a>
+      <a href="#products" data-nav="Hotels &amp; Stays">Hotels &amp; Stays</a>
+      <a href="#products" data-nav="Fashion">Fashion</a>
+      <a href="#products" data-nav="Beauty">Beauty</a>
+      <a href="#kitchen">Bramlo Kitchen</a>
+      <a href="#business-hub">Business Hub</a>
+      <a href="#market-gaps">Commerce Solutions</a>
+      <a href="#food-vendors">Order cooked food</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="hero-box">
+      <div class="hero-copy">
+        <div class="eyebrow">The next generation of African digital retail</div>
+        <h1 id="hero-title">Find more.<br><em>Live better.</em></h1>
+        <p>Shop standout products, discover vehicles, reserve a stay and find everyday essentials — all in one growing marketplace.</p>
+        <a class="primary" href="#products">Explore Bramlo →</a>
+      </div>
+      <div class="hero-stamp" aria-hidden="true">
+        <div class="big">15</div>
+        <small>Currencies supported</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap benefits" aria-label="Marketplace benefits">
+    <div class="benefit"><span class="emoji" aria-hidden="true">🛍️</span><div><b>Marketplace discovery</b><small>Products and services together</small></div></div>
+    <div class="benefit"><span class="emoji" aria-hidden="true">💬</span><div><b>Quick social ordering</b><small>WhatsApp &amp; Facebook links</small></div></div>
+    <div class="benefit"><span class="emoji" aria-hidden="true">🌍</span><div><b>Across Africa &amp; beyond</b><small>Multi-currency marketplace</small></div></div>
+    <div class="benefit"><span class="emoji" aria-hidden="true">🔐</span><div><b>Payment-ready</b><small>Gateway integration slot</small></div></div>
+  </section>
+
+  <section class="wrap section" id="categories" aria-labelledby="categories-title">
+    <div class="section-head">
+      <div>
+        <h2 id="categories-title">Explore categories</h2>
+        <p>Discover what you need, and what you didn't know you wanted.</p>
+      </div>
+    </div>
+    <div class="categories">
+      <a class="category" href="#products" data-cat="Phones &amp; Tech"><span class="cat-icon" aria-hidden="true">📱</span><span><b>Phones &amp; Tech</b><small>Phones, laptops, gadgets</small></span></a>
+      <a class="category" href="#products" data-cat="Cars"><span class="cat-icon" aria-hidden="true">🚘</span><span><b>Cars</b><small>Browse vehicles for sale</small></span></a>
+      <a class="category" href="#products" data-cat="Car Rentals"><span class="cat-icon" aria-hidden="true">🚗</span><span><b>Car Rentals</b><small>Daily &amp; trip rentals</small></span></a>
+      <a class="category" href="#products" data-cat="Auto Parts"><span class="cat-icon" aria-hidden="true">🛠️</span><span><b>Auto Parts</b><small>Parts &amp; accessories</small></span></a>
+      <a class="category" href="#products" data-cat="Home Décor"><span class="cat-icon" aria-hidden="true">🛋️</span><span><b>Home Décor</b><small>Room styling &amp; furniture</small></span></a>
+      <a class="category" href="#products" data-cat="Hotels &amp; Stays"><span class="cat-icon" aria-hidden="true">🏨</span><span><b>Hotels &amp; Stays</b><small>Rooms &amp; getaways</small></span></a>
+      <a class="category" href="#products" data-cat="Fashion"><span class="cat-icon" aria-hidden="true">👟</span><span><b>Fashion</b><small>Clothes, shoes, bags</small></span></a>
+      <a class="category" href="#products" data-cat="Beauty"><span class="cat-icon" aria-hidden="true">✨</span><span><b>Beauty</b><small>Beauty &amp; personal care</small></span></a>
+      <a class="category" href="#products" data-cat="Sports &amp; Fitness"><span class="cat-icon" aria-hidden="true">🏋️</span><span><b>Sports &amp; Fitness</b><small>Training &amp; outdoor</small></span></a>
+      <a class="category" href="#products" data-cat="Food &amp; Grocery"><span class="cat-icon" aria-hidden="true">🥑</span><span><b>Food &amp; Grocery</b><small>Everyday provisions</small></span></a>
+    </div>
+  </section>
+
+  <section class="wrap section" id="products" aria-labelledby="products-title">
+    <div class="section-head">
+      <div>
+        <h2 id="products-title">Marketplace picks</h2>
+        <p>Browse products and bookable offers from the Bramlo marketplace.</p>
+      </div>
+      <p class="small-note" id="resultCount" style="text-align:right;margin:0" aria-live="polite"></p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter products by category">
+      <button class="filter active" type="button" data-filter="All" aria-pressed="true">All</button>
+      <button class="filter" type="button" data-filter="Phones &amp; Tech" aria-pressed="false">Tech</button>
+      <button class="filter" type="button" data-filter="Cars" aria-pressed="false">Cars</button>
+      <button class="filter" type="button" data-filter="Car Rentals" aria-pressed="false">Rentals</button>
+      <button class="filter" type="button" data-filter="Auto Parts" aria-pressed="false">Auto Parts</button>
+      <button class="filter" type="button" data-filter="Home Décor" aria-pressed="false">Home Décor</button>
+      <button class="filter" type="button" data-filter="Hotels &amp; Stays" aria-pressed="false">Hotels</button>
+      <button class="filter" type="button" data-filter="Fashion" aria-pressed="false">Fashion</button>
+      <button class="filter" type="button" data-filter="Beauty" aria-pressed="false">Beauty</button>
+      <button class="filter" type="button" data-filter="Sports &amp; Fitness" aria-pressed="false">Fitness</button>
+      <button class="filter" type="button" data-filter="Food &amp; Grocery" aria-pressed="false">Grocery</button>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <section class="wrap section" id="business-hub" aria-labelledby="hub-title">
+    <div class="hub-highlight">
+      <div class="eyebrow">Local business. Global opportunity.</div>
+      <h2 id="hub-title">Bramlo Business Hub 🌍</h2>
+      <p>Helping African entrepreneurs discover customers, explore international suppliers, coordinate group purchases and grow their businesses. This hub brings the Afrisend business-support idea into Bramlo — no separate app needed.</p>
+      <a class="primary" href="#group-import" style="margin-top:6px">Explore Group Import ↓</a>
+    </div>
+    <div class="hub-grid">
+      <article class="hub-card">
+        <div class="hub-icon" aria-hidden="true">🏪</div>
+        <h3>Bramlo Vendors</h3>
+        <p>Build a digital storefront, showcase products, connect with shoppers and grow your reach beyond your neighborhood.</p>
+        <button type="button" data-open-account>Create vendor account</button>
+      </article>
+      <article class="hub-card">
+        <div class="hub-icon" aria-hidden="true">🌐</div>
+        <h3>Global Sourcing</h3>
+        <p>Explore overseas suppliers, compare product ideas, plan quantities and request help with sourcing and shipping estimates.</p>
+        <a href="#group-import">Start a sourcing request</a>
+      </article>
+      <article class="hub-card">
+        <div class="hub-icon" aria-hidden="true">📈</div>
+        <h3>Business Growth</h3>
+        <p>Future business support features: onboarding guidance, product listing help, digital skills tips and promotional opportunities.</p>
+        <a href="#group-import">Explore opportunities</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" id="market-gaps" aria-labelledby="gaps-title">
+    <div class="gap-intro">
+      <div class="gap-kicker">Built around real commerce challenges</div>
+      <h2 id="gaps-title">Closing the gaps in Ghana's online commerce 🌍</h2>
+      <p>Bramlo is designed to make online buying and selling easier to trust, simpler to pay for, clearer to deliver, and more accessible to local businesses — while building a path to cross-border African trade.</p>
+    </div>
+    <div class="gap-grid">
+      <article class="gap-card"><div class="gap-icon" aria-hidden="true">🛡️</div><h3>Trust &amp; Seller Verification</h3><p>Reduce uncertainty about vendors, listings and product quality.</p><div class="gap-solution"><strong>Bramlo solution:</strong> vendor verification, profile trust indicators, order-linked reviews, report listing flow and transparent dispute policies.</div></article>
+      <article class="gap-card"><div class="gap-icon" aria-hidden="true">📦</div><h3>Delivery Visibility</h3><p>Address delivery costs, delays and the lack of clear order updates.</p><div class="gap-solution"><strong>Bramlo solution:</strong> delivery quotes, partner-courier options, order status timeline, pickup choices and delivery confirmation.</div></article>
+      <article class="gap-card"><div class="gap-icon" aria-hidden="true">💳</div><h3>Payment Confidence</h3><p>Make payment choices and fees clearer before customers commit.</p><div class="gap-solution"><strong>Bramlo solution:</strong> supported MoMo/card checkout, clear payment status, receipts and a refund/dispute workflow.</div></article>
+      <article class="gap-card"><div class="gap-icon" aria-hidden="true">💱</div><h3>Currency Clarity</h3><p>Help regional shoppers understand prices in their local currency.</p><div class="gap-solution"><strong>Bramlo solution:</strong> country flags, currency selector, localized display prices and upfront notice of conversion/settlement currency.</div></article>
+      <article class="gap-card"><div class="gap-icon" aria-hidden="true">🏪</div><h3>Small Business Digital Tools</h3><p>Give informal and small businesses a simpler way to sell online.</p><div class="gap-solution"><strong>Bramlo solution:</strong> vendor storefronts, easy listing upload, stock/order management, business profile and basic sales insights.</div></article>
+      <article class="gap-card"><div class="gap-icon" aria-hidden="true">🌐</div><h3>Cross-Border Sourcing</h3><p>Reduce the complexity of sourcing products from overseas and wholesalers.</p><div class="gap-solution"><strong>Bramlo solution:</strong> sourcing requests, group buying, supplier comparison, consolidated shipment planning and cost-estimate breakdowns.</div></article>
+      <article class="gap-card"><div class="gap-icon" aria-hidden="true">🔎</div><h3>Product &amp; Price Discovery</h3><p>Help shoppers compare offers and know what they're buying.</p><div class="gap-solution"><strong>Bramlo solution:</strong> searchable categories, clear specifications, seller comparisons, product photos, ratings and filters.</div></article>
+      <article class="gap-card"><div class="gap-icon" aria-hidden="true">📱</div><h3>Access &amp; Simplicity</h3><p>Make shopping practical on phones and for people new to online buying.</p><div class="gap-solution"><strong>Bramlo solution:</strong> mobile-first design, simple checkout steps, social ordering, readable interfaces and low-bandwidth improvements.</div></article>
+    </div>
+    <div class="gap-roadmap">
+      <article class="gap-phase"><small>Phase 1 · Launch essentials</small><h3>Trust, vendors &amp; checkout</h3><p>Prioritize verified seller workflows, reliable product listings, account roles, clear pricing, checkout and order records.</p></article>
+      <article class="gap-phase"><small>Phase 2 · Connected services</small><h3>Delivery &amp; sourcing</h3><p>Connect delivery partners, tracking, food vendors, group imports and more structured customer support.</p></article>
+      <article class="gap-phase"><small>Phase 3 · Regional scale</small><h3>Cross-border commerce</h3><p>Expand supported countries, local payment methods, localized currencies, supplier networks and wholesale trade.</p></article>
+    </div>
+    <p class="gap-footnote">These are Bramlo's intended capabilities and development priorities — not a claim that every feature is already live. Features such as seller verification, payment protection, courier integrations, refunds and sourcing support require operational processes and backend integrations before launch.</p>
+  </section>
+
+  <section class="wrap section" id="group-import" aria-labelledby="group-title">
+    <div class="section-head">
+      <div>
+        <h2 id="group-title">Group Import / Group Buying 🤝</h2>
+        <p>Join other buyers to coordinate shared wholesale orders. Requests are saved in Bramlo so visitors can discover and express interest.</p>
+      </div>
+    </div>
+    <div class="hub-grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="hub-card">
+        <h3>Create a group-buy request</h3>
+        <p>Tell the community what you want to source. Requests are saved to the Bramlo database.</p>
+        <form class="group-form" id="groupImportForm">
+          <label class="sr-only" for="groupProduct">Product to import</label>
+          <input id="groupProduct" placeholder="Product to import (e.g. laptops)" required maxlength="120">
+          <label class="sr-only" for="groupOrigin">Supplier country</label>
+          <input id="groupOrigin" placeholder="Supplier country (e.g. China)" required maxlength="80">
+          <label class="sr-only" for="groupQty">Total quantity target</label>
+          <input id="groupQty" type="number" min="1" step="1" placeholder="Total quantity target" required>
+          <label class="sr-only" for="groupBudget">Estimated budget</label>
+          <input id="groupBudget" placeholder="Estimated budget / currency (optional)" maxlength="80">
+          <label class="sr-only" for="groupDetails">Product details</label>
+          <textarea id="groupDetails" placeholder="Product specifications, preferred supplier, shipping notes…" maxlength="600"></textarea>
+          <button type="submit">Publish group request</button>
+        </form>
+      </div>
+      <div class="hub-card">
+        <h3>Group requests</h3>
+        <p>Recent group-import requests from the Bramlo community.</p>
+        <div id="groupRequestList" aria-live="polite"><div class="group-request">Loading group requests…</div></div>
+        <p class="small-note">Buyer interest is recorded. Payments, supplier verification and freight booking are not yet connected.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="kitchen" aria-labelledby="kitchen-title">
+    <div class="kitchen-intro">
+      <div>
+        <div class="kitchen-kicker">Taste Ghana, one recipe at a time</div>
+        <h2 id="kitchen-title">Bramlo Kitchen 🍲</h2>
+        <p>Explore much-loved Ghanaian dishes, follow practical cooking instructions, scale ingredients to your household and shop for pantry essentials from the Bramlo marketplace.</p>
+      </div>
+      <a class="primary" href="#food-vendors">Find cooked food →</a>
+    </div>
+    <div class="section-head">
+      <div>
+        <h2>Ghanaian recipe collection</h2>
+        <p>Choose a dish to see ingredients, quantities and step-by-step instructions.</p>
+      </div>
+    </div>
+    <div class="recipe-grid" id="recipeGrid"></div>
+    <div class="kitchen-tools">
+      <div class="kitchen-tool">
+        <h3>⏱️ Cooking timer</h3>
+        <p>Set a countdown while you prepare your meal. The timer runs while you browse this page.</p>
+        <label class="sr-only" for="timerMinutes">Timer minutes</label>
+        <input id="timerMinutes" type="number" min="0" max="999" value="10" placeholder="Minutes">
+        <label class="sr-only" for="timerSeconds">Timer seconds</label>
+        <input id="timerSeconds" type="number" min="0" max="59" value="0" placeholder="Seconds">
+        <div class="timer-display" id="timerDisplay" role="timer" aria-live="off">10:00</div>
+        <div class="timer-controls">
+          <button id="timerStart" type="button">Start</button>
+          <button id="timerPause" type="button">Pause</button>
+          <button id="timerReset" type="button">Reset</button>
+        </div>
+        <p class="kitchen-note" id="timerMessage" aria-live="polite">Timer ready.</p>
+      </div>
+      <div class="kitchen-tool">
+        <h3>🛒 Shop cooking ingredients</h3>
+        <p>Browse grocery items already listed in your Bramlo marketplace. You can also open a recipe and use its ingredient-shopping shortcut.</p>
+        <button class="recipe-view" id="shopGroceries" type="button" style="padding:11px 14px;border-radius:10px;font-weight:800">Browse Food &amp; Grocery</button>
+        <p class="kitchen-note">Ingredient availability and prices depend on the products your store has listed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="food-vendors" aria-labelledby="vendors-title">
+    <div class="section-head">
+      <div>
+        <h2 id="vendors-title">Order cooked food</h2>
+        <p>Discover prepared meals from approved food vendors. Vendor listings are managed through verified Bramlo accounts.</p>
+      </div>
+    </div>
+    <div class="vendor-grid" id="vendorGrid"><p>Loading approved food vendors…</p></div>
+    <div class="kitchen-tool" style="margin-top:16px">
+      <h3>Are you a food vendor?</h3>
+      <p>Sign in or create a vendor account. Your application must be approved by Bramlo administration before you can publish listings.</p>
+      <button class="recipe-view" id="foodVendorAccount" type="button" style="padding:11px 14px;border-radius:10px;font-weight:800">Apply / sign in as vendor</button>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="feature-banner">
+      <div>
+        <h2>Big finds. Everyday value.</h2>
+        <p>One destination for shopping, car needs, rentals, stays and lifestyle discoveries.</p>
+      </div>
+      <a href="#products">Shop the marketplace</a>
+    </div>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">Get first dibs.</h2>
+    <p>Updates, fresh finds and marketplace deals — coming to your inbox.</p>
+    <form class="newsletter-form" id="newsletter">
+      <label class="sr-only" for="newsletterEmail">Email address</label>
+      <input id="newsletterEmail" type="email" placeholder="Email address" required autocomplete="email">
+      <button type="submit">Sign up</button>
+    </form>
+    <p class="small-note" id="newsletterNote">Newsletter delivery is not connected yet — this form does not send email.</p>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <div>
+    <a class="brand" href="#home">Nex<span>Afrik</span></a>
+    <p>© <span id="year"></span> Bramlo — the next generation of African digital retail.</p>
+  </div>
+  <div class="footer-links">
+    <a href="#categories">Categories</a>
+    <a href="#products">Marketplace</a>
+    <a href="#market-gaps">Commerce solutions</a>
+    <a href="#business-hub">Business hub</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Cart drawer -->
+<div class="overlay" id="cartOverlay" aria-hidden="true">
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="drawer-head">
+      <h2 id="cartTitle">Your cart</h2>
+      <button class="close" id="cartClose" type="button" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="total"><span>Total / subtotal</span><span id="cartTotal">GH₵0.00</span></div>
+    <div class="checkout-options">
+      <h3>Choose how to order / pay</h3>
+      <label class="pay-choice"><input type="radio" name="payment" value="WhatsApp" checked> <span>💬 Place order on WhatsApp</span></label>
+      <label class="pay-choice"><input type="radio" name="payment" value="Facebook Messenger"> <span>📘 Order via Facebook Messenger</span></label>
+      <label class="pay-choice"><input type="radio" name="payment" value="Mobile Money"> <span>📲 Mobile Money (Paystack checkout)</span></label>
+      <label class="pay-choice"><input type="radio" name="payment" value="Card"> <span>💳 Debit / credit card (Paystack checkout)</span></label>
+      <p class="small-note">Displayed totals use estimated exchange rates. Final payment is processed only in the currency supported by the configured payment provider (currently set to GHS).</p>
+      <button class="pay-btn" id="checkoutBtn" type="button">Continue with selected option</button>
+      <button class="social-order" id="facebookBtn" type="button">Open Bramlo Facebook Messenger</button>
+      <p class="small-note">Payment options become live after the store owner configures a payment gateway and backend. Never enter payment PINs on this demo page.</p>
+    </div>
+  </aside>
+</div>
+
+<!-- Account drawer -->
+<div class="overlay admin-overlay" id="accountOverlay" aria-hidden="true">
+  <div class="admin-box" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <div class="drawer-head">
+      <h2 id="accountTitle">Bramlo account</h2>
+      <button class="close" id="accountClose" type="button" aria-label="Close account panel">×</button>
+    </div>
+    <div id="accountStatus" class="disclaimer">Sign in or create a customer or vendor account.</div>
+
+    <div id="authPanel">
+      <div class="filters" style="margin-top:14px">
+        <button class="filter active" id="showSignIn" type="button" aria-pressed="true">Sign in</button>
+        <button class="filter" id="showSignUp" type="button" aria-pressed="false">Create account</button>
+      </div>
+      <form id="signInForm" class="admin-form">
+        <label class="sr-only" for="signInEmail">Email address</label>
+        <input id="signInEmail" type="email" placeholder="Email address" autocomplete="email" required>
+        <label class="sr-only" for="signInPassword">Password</label>
+        <input id="signInPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+        <button type="submit">Sign in</button>
+      </form>
+      <form id="signUpForm" class="admin-form hidden">
+        <label class="sr-only" for="signUpName">Full name</label>
+        <input id="signUpName" placeholder="Full name" autocomplete="name" required>
+        <label class="sr-only" for="signUpEmail">Email address</label>
+        <input id="signUpEmail" type="email" placeholder="Email address" autocomplete="email" required>
+        <label class="sr-only" for="signUpPassword">Password</label>
+        <input id="signUpPassword" type="password" placeholder="Password (at least 6 characters)" minlength="6" autocomplete="new-password" required>
+        <label class="sr-only" for="signUpRole">Account type</label>
+        <select id="signUpRole">
+          <option value="customer">Customer account</option>
+          <option value="vendor">Apply as a vendor</option>
+        </select>
+        <label class="sr-only" for="signUpBusiness">Business name</label>
+        <input id="signUpBusiness" placeholder="Business name (for vendors)">
+        <label class="sr-only" for="signUpPhone">Phone number</label>
+        <input id="signUpPhone" placeholder="Phone / WhatsApp number" autocomplete="tel">
+        <label class="sr-only" for="signUpDescription">Business description</label>
+        <textarea id="signUpDescription" placeholder="Brief business description (for vendors)" style="grid-column:1/-1;min-height:70px"></textarea>
+        <button type="submit">Create account</button>
+      </form>
+    </div>
+
+    <div id="signedInPanel" class="hidden">
+      <p id="profileSummary" style="margin:12px 0;font-size:13px"></p>
+      <div id="vendorPanel" class="hidden">
+        <div class="disclaimer" id="vendorApprovalNotice"></div>
+        <h3 style="font-size:15px;margin-top:14px">Upload a product</h3>
+        <form id="productForm" class="admin-form">
+          <label class="sr-only" for="productName">Product name</label>
+          <input id="productName" placeholder="Product name" required maxlength="120">
+          <label class="sr-only" for="productCategory">Category</label>
+          <select id="productCategory" required>
+            <option value="">Choose category</option>
+            <option>Phones &amp; Tech</option><option>Cars</option><option>Car Rentals</option>
+            <option>Auto Parts</option><option>Home Décor</option><option>Hotels &amp; Stays</option>
+            <option>Fashion</option><option>Beauty</option><option>Sports &amp; Fitness</option>
+            <option>Food &amp; Grocery</option>
+          </select>
+          <label class="sr-only" for="productPrice">Price</label>
+          <input id="productPrice" type="number" min="0" step="0.01" placeholder="Price in selected currency" required>
+          <label class="sr-only" for="productStock">Stock</label>
+          <input id="productStock" type="number" min="0" step="1" placeholder="Stock / available units" required>
+          <label class="sr-only" for="productDescription">Description</label>
+          <textarea id="productDescription" placeholder="Product description" style="grid-column:1/-1;min-height:70px"></textarea>
+          <label style="grid-column:1/-1;font-size:12px">Product photos (up to 5)
+            <input id="productPhotos" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple style="display:block;margin-top:7px">
+          </label>
+          <button type="submit" id="productSubmit">Publish product</button>
+        </form>
+        <h3 style="font-size:15px;margin-top:18px">Your products</h3>
+        <div id="vendorProducts" class="admin-list"></div>
+      </div>
+      <div id="adminPanel" class="hidden">
+        <h3 style="font-size:15px;margin-top:14px">Vendor applications</h3>
+        <div id="vendorApplications" class="admin-list"></div>
+        <h3 style="font-size:15px;margin-top:18px">Marketplace products</h3>
+        <div id="adminProducts" class="admin-list"></div>
+      </div>
+      <button class="pay-btn" id="signOutButton" type="button">Sign out</button>
+    </div>
+    <details class="db-panel" id="dbPanel">
+      <summary>Database setup &amp; status</summary>
+      <div id="dbStatus" class="db-status" aria-live="polite">Checking the database…</div>
+      <p class="small-note" style="margin:0 0 12px">Accounts, vendor listings, group import and shared reviews all read from these tables. If any are missing, run the SQL below once in the Supabase SQL editor, then press Re-check.</p>
+      <div class="db-actions">
+        <button type="button" class="filter" id="dbCopySql">Copy setup SQL</button>
+        <button type="button" class="filter" id="dbRecheck">Re-check</button>
+      </div>
+      <textarea id="dbSql" class="db-sql" readonly rows="10" spellcheck="false" aria-label="Supabase setup SQL">-- ---------------------------------------------------------------------------
+-- 0. Extensions
+-- ---------------------------------------------------------------------------
+create extension if not exists "pgcrypto";   -- gen_random_uuid()
+
+-- ---------------------------------------------------------------------------
+-- 1. profiles  (one row per auth user)
+--    The table already exists in this project; add what is missing.
+-- ---------------------------------------------------------------------------
+create table if not exists public.profiles (
+  id                   uuid primary key references auth.users(id) on delete cascade,
+  full_name            text,
+  email                text,
+  phone                text,
+  role                 text not null default 'customer',
+  vendor_status        text not null default 'none',
+  business_name        text,
+  business_description text,
+  avatar_url           text,
+  created_at           timestamptz not null default now(),
+  updated_at           timestamptz not null default now()
+);
+
+alter table public.profiles add column if not exists email                text;
+alter table public.profiles add column if not exists phone                text;
+alter table public.profiles add column if not exists business_name        text;
+alter table public.profiles add column if not exists business_description text;
+alter table public.profiles add column if not exists avatar_url           text;
+alter table public.profiles add column if not exists updated_at           timestamptz not null default now();
+alter table public.profiles add column if not exists created_at           timestamptz not null default now();
+
+-- Allowed values. NOT VALID so pre-existing rows can never block the migration,
+-- while every new/updated row is still checked.
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'profiles_role_check') then
+    alter table public.profiles
+      add constraint profiles_role_check
+      check (role in ('customer', 'vendor', 'admin')) not valid;
+  end if;
+
+  if not exists (select 1 from pg_constraint where conname = 'profiles_vendor_status_check') then
+    alter table public.profiles
+      add constraint profiles_vendor_status_check
+      check (vendor_status in ('none', 'pending', 'approved', 'rejected')) not valid;
+  end if;
+end $$;
+
+create index if not exists profiles_role_idx          on public.profiles (role);
+create index if not exists profiles_vendor_status_idx on public.profiles (vendor_status);
+
+-- ---------------------------------------------------------------------------
+-- 2. Helper functions
+--    SECURITY DEFINER + a pinned search_path so they can be called from RLS
+--    policies without recursing back into the tables they protect.
+-- ---------------------------------------------------------------------------
+
+-- Is the caller an administrator?
+create or replace function public.is_nexafrik_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.profiles
+    where id = auth.uid() and role = 'admin'
+  );
+$$;
+
+-- Is the caller an approved vendor?
+create or replace function public.is_approved_vendor()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.profiles
+    where id = auth.uid()
+      and role = 'vendor'
+      and vendor_status = 'approved'
+  );
+$$;
+
+-- Keep updated_at honest on every table that has it.
+create or replace function public.touch_updated_at()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+-- A user must never be able to promote themselves to admin, or approve their
+-- own vendor application, by writing to their own profile row.
+create or replace function public.guard_profile_privileges()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  -- No JWT means the statement came from the SQL editor, the dashboard or a
+  -- service-role key. Those are trusted: this is how the first admin is made.
+  if auth.uid() is null then
+    return new;
+  end if;
+
+  if public.is_nexafrik_admin() then
+    return new;                       -- admins may change anything
+  end if;
+
+  if new.role is distinct from old.role then
+    new.role := old.role;
+  end if;
+
+  if new.vendor_status is distinct from old.vendor_status then
+    -- A vendor may only move their own application back to 'pending'
+    -- (i.e. re-apply); approval and rejection are admin-only.
+    if not (old.role = 'vendor' and new.vendor_status = 'pending') then
+      new.vendor_status := old.vendor_status;
+    end if;
+  end if;
+
+  return new;
+end;
+$$;
+
+-- Create the profile row automatically when someone signs up, using the
+-- metadata the page sends (requested_role, full_name, business_name, phone).
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  wants_vendor boolean := coalesce(new.raw_user_meta_data-&gt;&gt;'requested_role', '') = 'vendor';
+begin
+  insert into public.profiles (
+    id, full_name, email, phone, role, vendor_status, business_name, business_description
+  ) values (
+    new.id,
+    coalesce(nullif(new.raw_user_meta_data-&gt;&gt;'full_name', ''), split_part(coalesce(new.email, ''), '@', 1)),
+    new.email,
+    nullif(new.raw_user_meta_data-&gt;&gt;'phone', ''),
+    case when wants_vendor then 'vendor' else 'customer' end,
+    case when wants_vendor then 'pending' else 'none' end,
+    nullif(new.raw_user_meta_data-&gt;&gt;'business_name', ''),
+    nullif(new.raw_user_meta_data-&gt;&gt;'business_description', '')
+  )
+  on conflict (id) do nothing;
+
+  return new;
+end;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- 3. profiles triggers
+-- ---------------------------------------------------------------------------
+drop trigger if exists profiles_guard_privileges on public.profiles;
+create trigger profiles_guard_privileges
+  before update on public.profiles
+  for each row execute function public.guard_profile_privileges();
+
+drop trigger if exists profiles_touch_updated_at on public.profiles;
+create trigger profiles_touch_updated_at
+  before update on public.profiles
+  for each row execute function public.touch_updated_at();
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- ---------------------------------------------------------------------------
+-- 4. products  (vendor listings)
+--    The table already exists; add the columns the page needs.
+-- ---------------------------------------------------------------------------
+create table if not exists public.products (
+  id          uuid primary key default gen_random_uuid(),
+  vendor_id   uuid references public.profiles(id) on delete cascade,
+  name        text not null,
+  category    text not null default 'Other',
+  price       numeric(12,2) not null default 0,
+  currency    text not null default 'GHS',
+  stock       integer not null default 0,
+  description text,
+  image_urls  text[] not null default '{}',
+  tag         text,
+  status      text not null default 'draft',
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+
+alter table public.products add column if not exists currency   text not null default 'GHS';
+alter table public.products add column if not exists tag        text;
+alter table public.products add column if not exists image_urls text[] not null default '{}';
+alter table public.products add column if not exists updated_at timestamptz not null default now();
+alter table public.products add column if not exists created_at timestamptz not null default now();
+
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'products_status_check') then
+    alter table public.products
+      add constraint products_status_check
+      check (status in ('draft', 'published', 'hidden')) not valid;
+  end if;
+
+  if not exists (select 1 from pg_constraint where conname = 'products_price_check') then
+    alter table public.products
+      add constraint products_price_check check (price &gt;= 0) not valid;
+  end if;
+
+  if not exists (select 1 from pg_constraint where conname = 'products_stock_check') then
+    alter table public.products
+      add constraint products_stock_check check (stock &gt;= 0) not valid;
+  end if;
+end $$;
+
+create index if not exists products_status_idx     on public.products (status);
+create index if not exists products_vendor_idx     on public.products (vendor_id);
+create index if not exists products_category_idx   on public.products (category);
+create index if not exists products_created_at_idx on public.products (created_at desc);
+
+drop trigger if exists products_touch_updated_at on public.products;
+create trigger products_touch_updated_at
+  before update on public.products
+  for each row execute function public.touch_updated_at();
+
+-- ---------------------------------------------------------------------------
+-- 5. reviews  (customer reviews shown on the product detail page)
+--    product_id is TEXT on purpose: the page's built-in catalogue uses ids
+--    like 's1'…'s14' while vendor listings use database ids. TEXT accepts both.
+-- ---------------------------------------------------------------------------
+create table if not exists public.reviews (
+  id         uuid primary key default gen_random_uuid(),
+  product_id text not null,
+  user_id    uuid references public.profiles(id) on delete set null,
+  author     text not null,
+  rating     smallint not null,
+  title      text,
+  body       text not null,
+  verified   boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'reviews_rating_check') then
+    alter table public.reviews
+      add constraint reviews_rating_check check (rating between 1 and 5) not valid;
+  end if;
+
+  if not exists (select 1 from pg_constraint where conname = 'reviews_body_check') then
+    alter table public.reviews
+      add constraint reviews_body_check check (char_length(body) between 1 and 2000) not valid;
+  end if;
+end $$;
+
+create index if not exists reviews_product_idx on public.reviews (product_id, created_at desc);
+create index if not exists reviews_user_idx    on public.reviews (user_id);
+
+-- One review per person per product.
+create unique index if not exists reviews_one_per_user
+  on public.reviews (product_id, user_id)
+  where user_id is not null;
+
+-- ---------------------------------------------------------------------------
+-- 6. group_import_requests  (group buying / sourcing board)
+-- ---------------------------------------------------------------------------
+create table if not exists public.group_import_requests (
+  id              uuid primary key default gen_random_uuid(),
+  user_id         uuid references public.profiles(id) on delete set null,
+  product_name    text not null,
+  origin_country  text not null,
+  target_quantity integer not null default 1,
+  budget_note     text,
+  details         text,
+  status          text not null default 'open',
+  created_at      timestamptz not null default now(),
+  updated_at      timestamptz not null default now()
+);
+
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'group_import_requests_status_check') then
+    alter table public.group_import_requests
+      add constraint group_import_requests_status_check
+      check (status in ('open', 'matched', 'closed', 'cancelled')) not valid;
+  end if;
+
+  if not exists (select 1 from pg_constraint where conname = 'group_import_requests_qty_check') then
+    alter table public.group_import_requests
+      add constraint group_import_requests_qty_check check (target_quantity &gt; 0) not valid;
+  end if;
+end $$;
+
+create index if not exists group_import_requests_created_idx
+  on public.group_import_requests (created_at desc);
+create index if not exists group_import_requests_user_idx
+  on public.group_import_requests (user_id);
+
+drop trigger if exists group_import_requests_touch_updated_at on public.group_import_requests;
+create trigger group_import_requests_touch_updated_at
+  before update on public.group_import_requests
+  for each row execute function public.touch_updated_at();
+
+-- ---------------------------------------------------------------------------
+-- 7. group_import_interests  ("I'm interested" on a request)
+-- ---------------------------------------------------------------------------
+create table if not exists public.group_import_interests (
+  id         uuid primary key default gen_random_uuid(),
+  request_id uuid not null references public.group_import_requests(id) on delete cascade,
+  user_id    uuid not null references public.profiles(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  unique (request_id, user_id)
+);
+
+create index if not exists group_import_interests_request_idx
+  on public.group_import_interests (request_id);
+
+-- ---------------------------------------------------------------------------
+-- 8. Row Level Security
+-- ---------------------------------------------------------------------------
+alter table public.profiles               enable row level security;
+alter table public.products               enable row level security;
+alter table public.reviews                enable row level security;
+alter table public.group_import_requests  enable row level security;
+alter table public.group_import_interests enable row level security;
+
+-- ---- profiles -------------------------------------------------------------
+drop policy if exists "profiles: read own or admin" on public.profiles;
+create policy "profiles: read own or admin"
+  on public.profiles for select
+  to authenticated
+  using (id = auth.uid() or public.is_nexafrik_admin());
+
+drop policy if exists "profiles: insert own" on public.profiles;
+create policy "profiles: insert own"
+  on public.profiles for insert
+  to authenticated
+  with check (id = auth.uid());
+
+drop policy if exists "profiles: update own or admin" on public.profiles;
+create policy "profiles: update own or admin"
+  on public.profiles for update
+  to authenticated
+  using (id = auth.uid() or public.is_nexafrik_admin())
+  with check (id = auth.uid() or public.is_nexafrik_admin());
+
+-- ---- products -------------------------------------------------------------
+drop policy if exists "products: published are public" on public.products;
+create policy "products: published are public"
+  on public.products for select
+  to anon, authenticated
+  using (status = 'published');
+
+drop policy if exists "products: vendor reads own" on public.products;
+create policy "products: vendor reads own"
+  on public.products for select
+  to authenticated
+  using (vendor_id = auth.uid() or public.is_nexafrik_admin());
+
+drop policy if exists "products: approved vendor inserts" on public.products;
+create policy "products: approved vendor inserts"
+  on public.products for insert
+  to authenticated
+  with check (
+    public.is_nexafrik_admin()
+    or (vendor_id = auth.uid() and public.is_approved_vendor())
+  );
+
+drop policy if exists "products: vendor updates own" on public.products;
+create policy "products: vendor updates own"
+  on public.products for update
+  to authenticated
+  using (vendor_id = auth.uid() or public.is_nexafrik_admin())
+  with check (vendor_id = auth.uid() or public.is_nexafrik_admin());
+
+drop policy if exists "products: vendor deletes own" on public.products;
+create policy "products: vendor deletes own"
+  on public.products for delete
+  to authenticated
+  using (vendor_id = auth.uid() or public.is_nexafrik_admin());
+
+-- ---- reviews --------------------------------------------------------------
+drop policy if exists "reviews: readable by everyone" on public.reviews;
+create policy "reviews: readable by everyone"
+  on public.reviews for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "reviews: signed-in users write" on public.reviews;
+create policy "reviews: signed-in users write"
+  on public.reviews for insert
+  to authenticated
+  with check (user_id = auth.uid() and rating between 1 and 5);
+
+drop policy if exists "reviews: author updates own" on public.reviews;
+create policy "reviews: author updates own"
+  on public.reviews for update
+  to authenticated
+  using (user_id = auth.uid() or public.is_nexafrik_admin())
+  with check (user_id = auth.uid() or public.is_nexafrik_admin());
+
+drop policy if exists "reviews: author deletes own" on public.reviews;
+create policy "reviews: author deletes own"
+  on public.reviews for delete
+  to authenticated
+  using (user_id = auth.uid() or public.is_nexafrik_admin());
+
+-- ---- group_import_requests ------------------------------------------------
+drop policy if exists "group requests: readable by everyone" on public.group_import_requests;
+create policy "group requests: readable by everyone"
+  on public.group_import_requests for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "group requests: signed-in users create" on public.group_import_requests;
+create policy "group requests: signed-in users create"
+  on public.group_import_requests for insert
+  to authenticated
+  with check (user_id = auth.uid());
+
+drop policy if exists "group requests: owner or admin updates" on public.group_import_requests;
+create policy "group requests: owner or admin updates"
+  on public.group_import_requests for update
+  to authenticated
+  using (user_id = auth.uid() or public.is_nexafrik_admin())
+  with check (user_id = auth.uid() or public.is_nexafrik_admin());
+
+drop policy if exists "group requests: owner or admin deletes" on public.group_import_requests;
+create policy "group requests: owner or admin deletes"
+  on public.group_import_requests for delete
+  to authenticated
+  using (user_id = auth.uid() or public.is_nexafrik_admin());
+
+-- ---- group_import_interests ----------------------------------------------
+drop policy if exists "group interests: own or admin reads" on public.group_import_interests;
+create policy "group interests: own or admin reads"
+  on public.group_import_interests for select
+  to authenticated
+  using (user_id = auth.uid() or public.is_nexafrik_admin());
+
+drop policy if exists "group interests: signed-in users join" on public.group_import_interests;
+create policy "group interests: signed-in users join"
+  on public.group_import_interests for insert
+  to authenticated
+  with check (user_id = auth.uid());
+
+drop policy if exists "group interests: own or admin deletes" on public.group_import_interests;
+create policy "group interests: own or admin deletes"
+  on public.group_import_interests for delete
+  to authenticated
+  using (user_id = auth.uid() or public.is_nexafrik_admin());
+
+-- ---------------------------------------------------------------------------
+-- 9. Grants
+--    RLS decides WHICH ROWS; grants decide whether the role may touch the
+--    table at all. Missing grants are what produced the 401s on this project.
+-- ---------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+
+grant execute on function public.is_nexafrik_admin()   to anon, authenticated;
+grant execute on function public.is_approved_vendor()  to anon, authenticated;
+
+grant select on public.products to anon;
+grant select, insert, update, delete on public.products to authenticated;
+
+grant select on public.reviews to anon;
+grant select, insert, update, delete on public.reviews to authenticated;
+
+grant select on public.group_import_requests to anon;
+grant select, insert, update, delete on public.group_import_requests to authenticated;
+
+grant select, insert, delete on public.group_import_interests to authenticated;
+
+grant select, insert, update on public.profiles to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 10. Storage bucket for vendor product photos
+-- ---------------------------------------------------------------------------
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'product-images', 'product-images', true, 5242880,
+  array['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+)
+on conflict (id) do update
+  set public             = excluded.public,
+      file_size_limit    = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "product images: public read" on storage.objects;
+create policy "product images: public read"
+  on storage.objects for select
+  to anon, authenticated
+  using (bucket_id = 'product-images');
+
+-- Each vendor writes only inside a folder named after their own user id.
+drop policy if exists "product images: vendor uploads to own folder" on storage.objects;
+create policy "product images: vendor uploads to own folder"
+  on storage.objects for insert
+  to authenticated
+  with check (
+    bucket_id = 'product-images'
+    and public.is_approved_vendor()
+    and (storage.foldername(name))[1] = auth.uid()::text
+  );
+
+drop policy if exists "product images: vendor deletes own" on storage.objects;
+create policy "product images: vendor deletes own"
+  on storage.objects for delete
+  to authenticated
+  using (
+    bucket_id = 'product-images'
+    and ((storage.foldername(name))[1] = auth.uid()::text or public.is_nexafrik_admin())
+  );
+
+-- ---------------------------------------------------------------------------
+-- 11. Promote your first administrator
+--     Sign up normally, then run this once with your own email.
+-- ---------------------------------------------------------------------------
+-- update public.profiles set role = 'admin', vendor_status = 'none'
+--  where email = 'you@example.com';
+
+-- ---------------------------------------------------------------------------
+-- 12. Verification — every row should read "ok"
+-- ---------------------------------------------------------------------------
+select 'profiles'               as object, count(*) as rows from public.profiles
+union all select 'products',               count(*) from public.products
+union all select 'reviews',                count(*) from public.reviews
+union all select 'group_import_requests',  count(*) from public.group_import_requests
+union all select 'group_import_interests', count(*) from public.group_import_interests;</textarea>
+    </details>
+    <p class="small-note">Customer accounts can shop. Vendor accounts remain pending until an administrator approves them. Only approved vendors can publish products — the database enforces this, not just the page.</p>
+  </div>
+</div>
+
+<!-- Recipe detail -->
+<div class="overlay recipe-overlay" id="recipeOverlay" aria-hidden="true">
+  <div class="recipe-detail" role="dialog" aria-modal="true" aria-labelledby="recipeDetailTitle">
+    <div class="recipe-detail-head">
+      <div class="kitchen-kicker">Bramlo Kitchen recipe</div>
+      <button class="close" id="recipeClose" type="button" aria-label="Close recipe">×</button>
+    </div>
+    <div id="recipeDetailContent"></div>
+  </div>
+</div>
+
+<!-- Product detail -->
+<div class="overlay product-detail-overlay" id="productOverlay" aria-hidden="true">
+  <div class="product-detail" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
+    <div class="pd-head">
+      <div class="pd-crumb" id="pdCrumb">Marketplace</div>
+      <button class="close" id="productClose" type="button" aria-label="Close product details">&times;</button>
+    </div>
+    <div id="productDetailContent"></div>
+  </div>
+</div>
+
+<script type="module">
+/* ============================================================
+   Bramlo — application script
+   Fixes vs. the original file:
+   • no temporal-dead-zone crash (all state declared before use)
+   • Supabase loaded dynamically, so the page still works if the CDN fails
+   • correct ingredient scaling (name/amount/unit were mis-destructured)
+   • string-safe cart/product id comparisons
+   • null-safe submit buttons, profile fetch and DOM lookups
+   • one handler per form (duplicates removed)
+   ============================================================ */
+
+const $ = (id) => document.getElementById(id);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+const CONFIG = {
+  whatsappNumber: "233000000000",
+  facebookMessengerUrl: "https://m.me/",
+  paystackBackendEndpoint: "",
+  supabaseUrl: "https://flzsunjndsjhiwdehubg.supabase.co",
+  supabaseKey: "sb_publishable_pvKQz4UclHAD3F20Q9gybA_6xUR5gx0"
+};
+
+/* ---------------- utilities ---------------- */
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (c) => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+  ));
+}
+
+let toastTimer = null;
+function toast(message) {
+  const el = $("toast");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+}
+
+/* ---------------- currency ---------------- */
+const CURRENCY_META = {
+  GHS: { symbol: "GH₵", locale: "en-GH" },
+  NGN: { symbol: "₦", locale: "en-NG" },
+  ZAR: { symbol: "R", locale: "en-ZA" },
+  KES: { symbol: "KSh", locale: "en-KE" },
+  UGX: { symbol: "USh", locale: "en-UG" },
+  TZS: { symbol: "TSh", locale: "en-TZ" },
+  RWF: { symbol: "RF", locale: "en-RW" },
+  ZMW: { symbol: "ZK", locale: "en-ZM" },
+  EGP: { symbol: "E£", locale: "en-EG" },
+  MAD: { symbol: "د.م.", locale: "fr-MA" },
+  XOF: { symbol: "CFA", locale: "fr-SN" },
+  XAF: { symbol: "FCFA", locale: "fr-CM" },
+  USD: { symbol: "$", locale: "en-US" },
+  GBP: { symbol: "£", locale: "en-GB" },
+  EUR: { symbol: "€", locale: "de-DE" }
+};
+
+/* Approximate GHS → X rates, used only until the live feed answers. */
+const FALLBACK_RATES = {
+  GHS: 1, NGN: 128, ZAR: 1.5, KES: 10.7, UGX: 310, TZS: 220, RWF: 115,
+  ZMW: 2.2, EGP: 4.1, MAD: 0.82, XOF: 50, XAF: 50, USD: 0.083, GBP: 0.065, EUR: 0.076
+};
+
+/* ---------------- state (declared before ANY use) ---------------- */
+let products = [];
+let cart = [];
+let activeFilter = "All";
+let displayCurrency = "GHS";
+let exchangeRates = { ...FALLBACK_RATES };
+let ratesAreLive = false;
+let currentUser = null;
+let currentProfile = null;
+let sb = null;
+let activeRecipe = null;
+let recipeServings = 4;
+
+const CART_KEY = "nexafrik_cart_v2";
+const CURRENCY_KEY = "nexafrik_display_currency";
+
+/* ---------------- seed catalogue ---------------- */
+const seedProducts = [
+  { id: "s1", name: "Smartphone 128GB", category: "Phones & Tech", price: 2399, stock: 8, tag: "Hot", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=85" },
+  { id: "s2", name: "Wireless Noise-Cancelling Headphones", category: "Phones & Tech", price: 520, stock: 14, tag: "Trending", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85" },
+  { id: "s3", name: "Ultrabook Laptop", category: "Phones & Tech", price: 6999, stock: 5, tag: "Work", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=85" },
+  { id: "s4", name: "Luxury Sedan — 2019 model", category: "Cars", price: 165000, stock: 1, tag: "Vehicle listing", image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=85" },
+  { id: "s5", name: "SUV Rental — Daily rate", category: "Car Rentals", price: 950, stock: 2, tag: "Per day", image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=85" },
+  { id: "s6", name: "Car Battery 12V", category: "Auto Parts", price: 1150, stock: 7, tag: "Auto", image: "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=800&q=85" },
+  { id: "s7", name: "Brake Pads Set", category: "Auto Parts", price: 480, stock: 12, tag: "Essential", image: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=85" },
+  { id: "s8", name: "Modern Accent Chair", category: "Home Décor", price: 3200, stock: 3, tag: "Home", image: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=800&q=85" },
+  { id: "s9", name: "Pendant Living Room Lamp", category: "Home Décor", price: 850, stock: 10, tag: "Style", image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=85" },
+  { id: "s10", name: "Premium Hotel Room — 1 night", category: "Hotels & Stays", price: 1250, stock: 3, tag: "Room rate", image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=85" },
+  { id: "s11", name: "Sneaker Streetwear Pair", category: "Fashion", price: 650, stock: 9, tag: "Fresh drop", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85" },
+  { id: "s12", name: "Everyday Perfume", category: "Beauty", price: 380, stock: 20, tag: "Popular", image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=85" },
+  { id: "s13", name: "Fitness Dumbbell Set", category: "Sports & Fitness", price: 890, stock: 6, tag: "Fitness", image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=85" },
+  { id: "s14", name: "Grocery Basket Bundle", category: "Food & Grocery", price: 250, stock: 30, tag: "Daily", image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=85" }
+];
+
+const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80";
+const fallbackImage = () => FALLBACK_IMAGE;
+
+/* ---------------- money ---------------- */
+function fmt(value) {
+  const rate = Number(exchangeRates[displayCurrency]) || 1;
+  const meta = CURRENCY_META[displayCurrency] || CURRENCY_META.GHS;
+  const amount = Number(value || 0) * rate;
+  try {
+    return meta.symbol + amount.toLocaleString(meta.locale, {
+      minimumFractionDigits: 2, maximumFractionDigits: 2
+    });
+  } catch {
+    return meta.symbol + amount.toFixed(2);
+  }
+}
+
+function toBaseGHS(amount, currency) {
+  const rate = Number(exchangeRates[currency]);
+  if (!rate) throw new Error("Exchange rate for " + currency + " is unavailable. Please try again shortly.");
+  return Number(amount) / rate;
+}
+
+function priceSuffix(category) {
+  const c = String(category || "");
+  if (c.includes("Rental")) return " / day";
+  if (c.includes("Hotels")) return " / night";
+  return "";
+}
+
+async function refreshExchangeRates() {
+  try {
+    const response = await fetch("https://open.er-api.com/v6/latest/GHS", { cache: "no-store" });
+    if (!response.ok) throw new Error("rate service unavailable");
+    const data = await response.json();
+    if (data.result !== "success" || !data.rates) throw new Error("rates missing");
+    exchangeRates = { ...FALLBACK_RATES, ...data.rates, GHS: 1 };
+    ratesAreLive = true;
+    renderProducts();
+    renderCart();
+    if (activeProduct) renderProductDetail();
+  } catch (err) {
+    console.warn("Bramlo: using estimated exchange rates.", err);
+  }
+}
+
+/* ---------------- products ---------------- */
+function normaliseProduct(p) {
+  return {
+    id: String(p.id),
+    name: String(p.name || "Untitled listing"),
+    category: String(p.category || "Other"),
+    price: Number(p.price) || 0,
+    stock: Number.isFinite(Number(p.stock)) ? Number(p.stock) : 0,
+    tag: p.tag || p.category || "Listing",
+    image: p.image || fallbackImage(),
+    description: p.description || ""
+  };
+}
+
+function renderProducts() {
+  const grid = $("productGrid");
+  if (!grid) return;
+  const query = ($("searchInput")?.value || "").trim().toLowerCase();
+  const list = products.filter((p) => {
+    const matchesFilter = activeFilter === "All" || p.category === activeFilter;
+    const haystack = (p.name + " " + p.category + " " + p.description).toLowerCase();
+    return matchesFilter && (!query || haystack.includes(query));
+  });
+
+  const counter = $("resultCount");
+  if (counter) {
+    counter.textContent = list.length
+      ? list.length + (list.length === 1 ? " item" : " items")
+      : "";
+  }
+
+  if (!list.length) {
+    grid.innerHTML = '<div class="no-products">No matching items — try another search or category.</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map((p) => {
+    const out = p.stock <= 0;
+    const rating = productRating(p.id);
+    return '<article class="product">' +
+      '<div class="prod-image">' +
+        '<span class="tag">' + escapeHTML(p.tag) + '</span>' +
+        '<a class="prod-link" href="#product-' + encodeURIComponent(p.id) + '" data-open-product="' + escapeHTML(p.id) + '" aria-label="View details for ' + escapeHTML(p.name) + '">' +
+          '<img src="' + escapeHTML(p.image) + '" alt="' + escapeHTML(p.name) + '" loading="lazy" decoding="async" width="400" height="300" data-fallback>' +
+        '</a>' +
+      '</div>' +
+      '<div class="prod-info">' +
+        '<div class="prod-category">' + escapeHTML(p.category) + '</div>' +
+        '<h3><a class="prod-link" href="#product-' + encodeURIComponent(p.id) + '" data-open-product="' + escapeHTML(p.id) + '">' + escapeHTML(p.name) + '</a></h3>' +
+        '<div class="prod-desc">' + escapeHTML(p.description || "Listed by a Bramlo vendor") + '</div>' +
+        (rating.count
+          ? '<div class="pd-rating" style="margin:8px 0 0"><span class="stars" aria-hidden="true">' + starMarkup(rating.avg) + '</span><span>' + rating.avg.toFixed(1) + ' (' + rating.count + ')</span></div>'
+          : '') +
+        '<div class="price-line">' +
+          '<span class="price">' + fmt(p.price) + priceSuffix(p.category) + '</span>' +
+          '<button class="add" type="button" data-add="' + escapeHTML(p.id) + '" aria-label="Add ' + escapeHTML(p.name) + ' to cart"' + (out ? " disabled" : "") + '>+</button>' +
+        '</div>' +
+        '<div class="stock' + (p.stock > 0 && p.stock < 4 ? " low" : "") + '">' +
+          (out ? "Out of stock" : "Availability: " + p.stock) +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+}
+
+/* ---------------- product detail: gallery + reviews ---------------- */
+const REVIEW_KEY = "nexafrik_reviews_v1";
+
+/* Reviews come from three places, in this order:
+     1. the Supabase `reviews` table — shared with every visitor
+     2. reviews this browser saved locally — the offline / signed-out fallback
+     3. the built-in sample reviews, labelled as samples in the UI
+   The page never claims a review is published when it is only local. */
+let remoteReviews = {};      // product_id -> [review]
+let reviewsAreLive = false;  // true once the reviews table has answered
+
+/* Extra shots per category, so every listing has a real gallery.
+   The product's own photo is always shown first. */
+const CATEGORY_GALLERY = {
+  "Phones & Tech": [
+    "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=1000&q=85"
+  ],
+  "Cars": [
+    "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1000&q=85"
+  ],
+  "Car Rentals": [
+    "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1000&q=85"
+  ],
+  "Auto Parts": [
+    "https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1632823471565-1ecdf5c6da05?auto=format&fit=crop&w=1000&q=85"
+  ],
+  "Home Décor": [
+    "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1000&q=85"
+  ],
+  "Hotels & Stays": [
+    "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=85"
+  ],
+  "Fashion": [
+    "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85"
+  ],
+  "Beauty": [
+    "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=85"
+  ],
+  "Sports & Fitness": [
+    "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=85"
+  ],
+  "Food & Grocery": [
+    "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=1000&q=85"
+  ]
+};
+
+/* Seed reviews — clearly labelled as sample content in the UI. */
+const seedReviews = {
+  s1: [
+    { name: "Kwame A.", rating: 5, title: "Battery lasts all day", body: "Arrived in two days in Accra. Screen is bright and the camera handles low light well. Charging is fast.", date: "2026-10-14", verified: true },
+    { name: "Adjoa M.", rating: 4, title: "Good value", body: "Solid phone for the price. Only complaint is the case is not included, but performance is smooth.", date: "2026-09-30", verified: true },
+    { name: "Yaw B.", rating: 5, title: "Exactly as described", body: "128GB is plenty for me. Vendor answered my questions on WhatsApp before I ordered.", date: "2026-09-02", verified: false }
+  ],
+  s2: [
+    { name: "Efua T.", rating: 5, title: "Noise cancelling is real", body: "Used it on a trotro and could barely hear the engine. Comfortable for long stretches too.", date: "2026-10-21", verified: true },
+    { name: "Nana K.", rating: 4, title: "Great sound, tight fit", body: "Sound is rich and the bass is controlled. Clamping force is a little strong at first but it loosens.", date: "2026-08-19", verified: true }
+  ],
+  s3: [
+    { name: "Selorm D.", rating: 5, title: "Handles my dev work", body: "Runs my editor, browser tabs and a local server without stuttering. Keyboard is comfortable.", date: "2026-10-05", verified: true },
+    { name: "Abena O.", rating: 4, title: "Light and quick", body: "Very portable. Fan gets audible under heavy load but nothing alarming.", date: "2026-07-28", verified: false }
+  ],
+  s4: [
+    { name: "Kofi A.", rating: 4, title: "Clean interior", body: "Inspected it in person before paying. Mileage matches the listing and the service history is complete.", date: "2026-09-11", verified: true }
+  ],
+  s5: [
+    { name: "Akosua F.", rating: 5, title: "Easy rental", body: "Picked up in Osu, no hidden charges, and the car was spotless. Will rent again.", date: "2026-10-02", verified: true }
+  ],
+  s6: [
+    { name: "Ibrahim S.", rating: 4, title: "Fits my Corolla", body: "Installed in 20 minutes. Cranks strongly even on cold mornings.", date: "2026-08-08", verified: true }
+  ],
+  s7: [
+    { name: "Mensah P.", rating: 5, title: "Quiet braking", body: "No squeal after fitting. Good thickness, feels like OEM quality.", date: "2026-09-19", verified: true }
+  ],
+  s8: [
+    { name: "Ama R.", rating: 5, title: "Beautiful in person", body: "The fabric is textured and the colour matches the photos. Assembly took ten minutes.", date: "2026-10-11", verified: true },
+    { name: "Kojo N.", rating: 4, title: "Sturdy", body: "Holds up well. Slightly firmer seat than I expected, which I actually prefer.", date: "2026-06-30", verified: false }
+  ],
+  s9: [
+    { name: "Esi L.", rating: 4, title: "Warm light", body: "Gives the living room a nice glow. Bulb is not included, so budget for that.", date: "2026-09-25", verified: true }
+  ],
+  s10: [
+    { name: "Daniel O.", rating: 5, title: "Great stay", body: "Room was clean, breakfast was included and the staff were helpful. Booking through Bramlo was smooth.", date: "2026-10-18", verified: true },
+    { name: "Priscilla A.", rating: 4, title: "Good location", body: "Close to the airport and quiet at night. Wi-Fi was a bit slow in the evening.", date: "2026-08-27", verified: true }
+  ],
+  s11: [
+    { name: "Kwesi B.", rating: 5, title: "True to size", body: "Comfortable straight out of the box and the colour is exactly as shown.", date: "2026-10-08", verified: true }
+  ],
+  s12: [
+    { name: "Naa A.", rating: 4, title: "Lasts the day", body: "Light and fresh, not overpowering. Good everyday scent for the office.", date: "2026-09-14", verified: true }
+  ],
+  s13: [
+    { name: "Emmanuel K.", rating: 5, title: "Solid set", body: "Weights are well finished and the grips do not slip. Good starter set.", date: "2026-10-01", verified: true }
+  ],
+  s14: [
+    { name: "Comfort Y.", rating: 4, title: "Fresh produce", body: "Everything arrived fresh and well packed. Tomatoes and peppers were the highlight.", date: "2026-10-23", verified: true }
+  ]
+};
+
+function loadUserReviews() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(REVIEW_KEY) || "{}");
+    return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  } catch { return {}; }
+}
+
+function saveUserReviews(all) {
+  try { localStorage.setItem(REVIEW_KEY, JSON.stringify(all)); } catch { /* storage blocked */ }
+}
+
+function reviewsFor(productId) {
+  const id = String(productId);
+  const remote = Array.isArray(remoteReviews[id]) ? remoteReviews[id] : [];
+  const mine = loadUserReviews()[id];
+  const seeded = seedReviews[id] || [];
+  return remote.concat(Array.isArray(mine) ? mine : []).concat(seeded);
+}
+
+/* Pull every published review once and group it by product. */
+async function loadReviews() {
+  if (!sb) return;
+  const { data, error } = await sb
+    .from("reviews")
+    .select("id,product_id,user_id,author,rating,title,body,verified,created_at")
+    .order("created_at", { ascending: false })
+    .limit(500);
+  if (error) {
+    console.warn("Bramlo: reviews table unavailable, using local reviews only.", error);
+    return;
+  }
+  const grouped = {};
+  (data || []).forEach((row) => {
+    const key = String(row.product_id);
+    (grouped[key] = grouped[key] || []).push({
+      name: row.author || "Bramlo customer",
+      rating: Number(row.rating) || 0,
+      title: row.title || "",
+      body: row.body || "",
+      date: row.created_at ? String(row.created_at).slice(0, 10) : "",
+      verified: Boolean(row.verified),
+      remote: true
+    });
+  });
+  remoteReviews = grouped;
+  reviewsAreLive = true;
+  renderProducts();
+  if (activeProduct) renderProductDetail();
+}
+
+function productRating(productId) {
+  const list = reviewsFor(productId);
+  if (!list.length) return { avg: 0, count: 0 };
+  const sum = list.reduce((n, r) => n + (Number(r.rating) || 0), 0);
+  return { avg: sum / list.length, count: list.length };
+}
+
+function starMarkup(rating) {
+  const full = Math.round(Number(rating) || 0);
+  let out = "";
+  for (let i = 1; i <= 5; i += 1) {
+    out += '<span' + (i <= full ? "" : ' class="off"') + '>★</span>';
+  }
+  return out;
+}
+
+function galleryFor(product) {
+  const extra = CATEGORY_GALLERY[product.category] || [];
+  const list = [product.image].concat(extra);
+  return list.filter((src, i) => src && list.indexOf(src) === i).slice(0, 5);
+}
+
+let activeProduct = null;
+let galleryIndex = 0;
+let detailQty = 1;
+let reviewDraftRating = 0;
+
+function renderProductDetail() {
+  const host = $("productDetailContent");
+  if (!host || !activeProduct) return;
+  const p = activeProduct;
+  const images = galleryFor(p);
+  if (galleryIndex >= images.length) galleryIndex = 0;
+  const rating = productRating(p.id);
+  const reviews = reviewsFor(p.id);
+  const out = p.stock <= 0;
+  const low = p.stock > 0 && p.stock < 4;
+
+  const crumb = $("pdCrumb");
+  if (crumb) crumb.textContent = "Marketplace / " + p.category;
+
+  const dist = [5, 4, 3, 2, 1].map((star) => {
+    const n = reviews.filter((r) => Math.round(Number(r.rating) || 0) === star).length;
+    const pct = reviews.length ? Math.round((n / reviews.length) * 100) : 0;
+    return '<div class="bar-row"><span>' + star + ' ★</span><span class="bar"><i style="width:' + pct + '%"></i></span><span>' + n + '</span></div>';
+  }).join("");
+
+  host.innerHTML =
+    '<div class="pd-body">' +
+      '<div>' +
+        '<div class="gallery-main">' +
+          '<img id="galleryImage" src="' + escapeHTML(images[galleryIndex]) + '" alt="' + escapeHTML(p.name) + ' — image ' + (galleryIndex + 1) + ' of ' + images.length + '" data-fallback>' +
+          (images.length > 1
+            ? '<button class="gallery-nav prev" type="button" id="galleryPrev" aria-label="Previous image">‹</button>' +
+              '<button class="gallery-nav next" type="button" id="galleryNext" aria-label="Next image">›</button>' +
+              '<span class="gallery-count" id="galleryCount">' + (galleryIndex + 1) + ' / ' + images.length + '</span>'
+            : '') +
+        '</div>' +
+        (images.length > 1
+          ? '<div class="thumbs" role="group" aria-label="Product images">' +
+              images.map((src, i) =>
+                '<button class="thumb" type="button" data-thumb="' + i + '" aria-current="' + (i === galleryIndex) + '" aria-label="Show image ' + (i + 1) + '">' +
+                  '<img src="' + escapeHTML(src) + '" alt="" loading="lazy" data-fallback>' +
+                '</button>'
+              ).join("") +
+            '</div>'
+          : '') +
+      '</div>' +
+      '<div class="pd-info">' +
+        '<div class="pd-cat">' + escapeHTML(p.category) + '</div>' +
+        '<h2 id="pdTitle">' + escapeHTML(p.name) + '</h2>' +
+        '<div class="pd-rating">' +
+          '<span class="stars" aria-hidden="true">' + starMarkup(rating.avg) + '</span>' +
+          (rating.count
+            ? '<span>' + rating.avg.toFixed(1) + ' out of 5 · ' + rating.count + (rating.count === 1 ? ' review' : ' reviews') + '</span>'
+            : '<span>No reviews yet</span>') +
+        '</div>' +
+        '<div class="pd-price">' + fmt(p.price) + '<small>' + priceSuffix(p.category) + '</small></div>' +
+        '<p class="pd-desc">' + escapeHTML(p.description || "Listed by a Bramlo vendor. Contact the vendor to confirm specifications, delivery and payment details before ordering.") + '</p>' +
+        '<div class="pd-meta">' +
+          '<span class="pd-chip ' + (out ? "out" : low ? "low" : "ok") + '">' + (out ? "Out of stock" : low ? "Only " + p.stock + " left" : "In stock · " + p.stock + " available") + '</span>' +
+          '<span class="pd-chip">' + escapeHTML(p.tag) + '</span>' +
+          '<span class="pd-chip">Ships from Ghana</span>' +
+        '</div>' +
+        '<div class="pd-buy">' +
+          '<div class="qty-picker">' +
+            '<button type="button" id="pdQtyDown" aria-label="Decrease quantity">−</button>' +
+            '<span id="pdQty" aria-live="polite">' + detailQty + '</span>' +
+            '<button type="button" id="pdQtyUp" aria-label="Increase quantity">+</button>' +
+          '</div>' +
+          '<button class="pd-add" type="button" id="pdAdd"' + (out ? " disabled" : "") + '>' +
+            (out ? "Out of stock" : "Add to cart · " + fmt(p.price * detailQty)) +
+          '</button>' +
+        '</div>' +
+        '<p class="pd-note">Prices shown in ' + escapeHTML(displayCurrency) + (ratesAreLive ? " at today's rate" : " at an estimated rate") + '. Checkout is completed with the vendor over WhatsApp or Messenger.</p>' +
+      '</div>' +
+    '</div>' +
+    '<div class="pd-reviews">' +
+      '<h3>Customer reviews</h3>' +
+      (reviews.length
+        ? '<div class="review-summary">' +
+            '<div class="review-score"><div class="big">' + rating.avg.toFixed(1) + '</div>' +
+              '<span class="stars" aria-hidden="true">' + starMarkup(rating.avg) + '</span>' +
+              '<small>' + rating.count + (rating.count === 1 ? ' review' : ' reviews') + '</small>' +
+            '</div>' +
+            '<div class="bars">' + dist + '</div>' +
+          '</div>'
+        : '<div class="review-empty">No reviews for this product yet — be the first to write one.</div>') +
+      '<div class="review-list">' +
+        reviews.map((r) => {
+          const initial = String(r.name || "?").trim().charAt(0).toUpperCase() || "?";
+          const when = r.date ? new Date(r.date) : null;
+          const dateText = when && !isNaN(when) ? when.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "";
+          return '<article class="review">' +
+            '<div class="review-top">' +
+              '<div class="review-who">' +
+                '<span class="avatar" aria-hidden="true">' + escapeHTML(initial) + '</span>' +
+                '<div><strong>' + escapeHTML(r.name || "Bramlo customer") + '</strong>' +
+                  '<small>' + escapeHTML(dateText) + '</small></div>' +
+              '</div>' +
+              (r.verified ? '<span class="verified">Verified</span>' : '') +
+            '</div>' +
+            '<span class="stars" aria-label="' + (Number(r.rating) || 0) + ' out of 5">' + starMarkup(r.rating) + '</span>' +
+            (r.title ? '<h4>' + escapeHTML(r.title) + '</h4>' : '') +
+            '<p>' + escapeHTML(r.body || "") + '</p>' +
+          '</article>';
+        }).join("") +
+      '</div>' +
+      '<form class="review-form" id="reviewForm" novalidate>' +
+        '<h4>Write a review</h4>' +
+        '<div class="row">' +
+          '<div><label class="sr-only" for="reviewName">Your name</label>' +
+            '<input id="reviewName" placeholder="Your name" maxlength="60" required autocomplete="name"></div>' +
+          '<div><label class="sr-only" for="reviewTitle">Review title</label>' +
+            '<input id="reviewTitle" placeholder="Review title (optional)" maxlength="80"></div>' +
+        '</div>' +
+        '<div class="star-input" role="group" aria-label="Your rating">' +
+          [1, 2, 3, 4, 5].map((n) =>
+            '<button type="button" data-star="' + n + '" class="' + (n <= reviewDraftRating ? "on" : "") + '" aria-label="' + n + ' star' + (n === 1 ? "" : "s") + '" aria-pressed="' + (n <= reviewDraftRating) + '">★</button>'
+          ).join("") +
+          '<span id="starHint">' + (reviewDraftRating ? reviewDraftRating + " of 5" : "Select a rating") + '</span>' +
+        '</div>' +
+        '<label class="sr-only" for="reviewBody">Your review</label>' +
+        '<textarea id="reviewBody" placeholder="What did you like or dislike? Was delivery on time?" maxlength="600" required></textarea>' +
+        '<button type="submit">Post review</button>' +
+        '<p class="pd-note" style="margin-top:10px">' +
+          (reviewsAreLive
+            ? (currentUser
+                ? "Your review is published for every visitor."
+                : "Sign in to publish a review for every visitor. Reviews written while signed out stay in this browser.")
+            : "Reviews are saved in this browser only — they are not published to other visitors until the reviews database is connected.") +
+        '</p>' +
+      '</form>' +
+    '</div>';
+
+  wireProductDetail(images);
+}
+
+function wireProductDetail(images) {
+  const p = activeProduct;
+  if (!p) return;
+
+  const setImage = (i) => {
+    galleryIndex = (i + images.length) % images.length;
+    const img = $("galleryImage");
+    if (img) {
+      img.src = images[galleryIndex];
+      img.alt = p.name + " — image " + (galleryIndex + 1) + " of " + images.length;
+    }
+    const count = $("galleryCount");
+    if (count) count.textContent = (galleryIndex + 1) + " / " + images.length;
+    $$("[data-thumb]").forEach((b) => b.setAttribute("aria-current", String(Number(b.dataset.thumb) === galleryIndex)));
+  };
+
+  $("galleryPrev")?.addEventListener("click", () => setImage(galleryIndex - 1));
+  $("galleryNext")?.addEventListener("click", () => setImage(galleryIndex + 1));
+  $$("[data-thumb]").forEach((b) => b.addEventListener("click", () => setImage(Number(b.dataset.thumb))));
+
+  const syncQty = () => {
+    const el = $("pdQty");
+    if (el) el.textContent = detailQty;
+    const add = $("pdAdd");
+    if (add && p.stock > 0) add.textContent = "Add to cart · " + fmt(p.price * detailQty);
+  };
+  $("pdQtyDown")?.addEventListener("click", () => { detailQty = Math.max(1, detailQty - 1); syncQty(); });
+  $("pdQtyUp")?.addEventListener("click", () => {
+    const cap = p.stock > 0 ? p.stock : 1;
+    if (detailQty >= cap) { toast("Only " + cap + " available"); return; }
+    detailQty += 1; syncQty();
+  });
+  $("pdAdd")?.addEventListener("click", () => {
+    addToCart(p.id, detailQty);
+    closeOverlay($("productOverlay"));
+  });
+
+  $$("[data-star]").forEach((b) => b.addEventListener("click", () => {
+    reviewDraftRating = Number(b.dataset.star);
+    $$("[data-star]").forEach((s) => {
+      const on = Number(s.dataset.star) <= reviewDraftRating;
+      s.classList.toggle("on", on);
+      s.setAttribute("aria-pressed", String(on));
+    });
+    const hint = $("starHint");
+    if (hint) hint.textContent = reviewDraftRating + " of 5";
+  }));
+
+  $("reviewForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = ($("reviewName")?.value || "").trim();
+    const body = ($("reviewBody")?.value || "").trim();
+    if (!name) { toast("Please add your name"); $("reviewName")?.focus(); return; }
+    if (!reviewDraftRating) { toast("Please choose a star rating"); return; }
+    if (body.length < 10) { toast("Please write at least 10 characters"); $("reviewBody")?.focus(); return; }
+
+    const entry = {
+      name: name.slice(0, 60),
+      rating: reviewDraftRating,
+      title: ($("reviewTitle")?.value || "").trim().slice(0, 80),
+      body: body.slice(0, 600),
+      date: new Date().toISOString().slice(0, 10),
+      verified: false
+    };
+    const id = String(p.id);
+    const button = e.target.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
+
+    /* Signed in and the reviews table is live → publish for everyone.
+       Otherwise keep it in this browser and say so plainly. */
+    if (sb && reviewsAreLive && currentUser) {
+      const { error } = await sb.from("reviews").insert({
+        product_id: id,
+        user_id: currentUser.id,
+        author: entry.name,
+        rating: entry.rating,
+        title: entry.title || null,
+        body: entry.body
+      });
+      if (button) button.disabled = false;
+      if (error) {
+        console.error("Bramlo review insert:", error);
+        toast(error.code === "23505"
+          ? "You have already reviewed this product."
+          : "Could not publish your review. Please try again.");
+        return;
+      }
+      reviewDraftRating = 0;
+      await loadReviews();
+      toast("Thanks — your review is published");
+      return;
+    }
+
+    const all = loadUserReviews();
+    const list = Array.isArray(all[id]) ? all[id] : [];
+    list.unshift(entry);
+    all[id] = list;
+    saveUserReviews(all);
+    if (button) button.disabled = false;
+    reviewDraftRating = 0;
+    renderProductDetail();
+    renderProducts();
+    toast(sb && currentUser
+      ? "Saved in this browser — the reviews table is not available yet"
+      : "Saved in this browser — sign in to publish reviews for everyone");
+  });
+}
+
+function openProduct(id) {
+  const product = products.find((p) => String(p.id) === String(id));
+  if (!product) return;
+  activeProduct = product;
+  galleryIndex = 0;
+  detailQty = 1;
+  reviewDraftRating = 0;
+  renderProductDetail();
+  openOverlay($("productOverlay"));
+  try { history.replaceState(null, "", "#product-" + encodeURIComponent(product.id)); } catch { /* ignore */ }
+}
+
+/* ---------------- cart ---------------- */
+function loadCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    cart = Array.isArray(raw)
+      ? raw.filter((i) => i && i.id != null).map((i) => ({
+          id: String(i.id), name: String(i.name || ""), price: Number(i.price) || 0,
+          image: i.image || fallbackImage(), qty: Math.max(1, Number(i.qty) || 1)
+        }))
+      : [];
+  } catch { cart = []; }
+}
+
+function saveCart() {
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch { /* storage blocked */ }
+}
+
+function cartTotal() {
+  return cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+}
+
+function renderCart() {
+  const countEl = $("cartCount");
+  const itemsEl = $("cartItems");
+  const totalEl = $("cartTotal");
+  if (countEl) countEl.textContent = cart.reduce((n, i) => n + i.qty, 0);
+  if (totalEl) totalEl.textContent = fmt(cartTotal());
+  if (!itemsEl) return;
+
+  if (!cart.length) {
+    itemsEl.innerHTML = '<p style="color:var(--muted);font-size:13px;padding:10px 0">Your cart is empty. Browse the marketplace to get started.</p>';
+    return;
+  }
+
+  itemsEl.innerHTML = cart.map((i) =>
+    '<div class="cart-item">' +
+      '<img src="' + escapeHTML(i.image) + '" alt="" width="64" height="64" data-fallback>' +
+      '<div class="cart-item-info">' +
+        '<strong>' + escapeHTML(i.name) + '</strong>' +
+        '<small>' + fmt(i.price) + '</small>' +
+        '<div class="qty">' +
+          '<button type="button" data-qty="minus" data-id="' + escapeHTML(i.id) + '" aria-label="Decrease quantity of ' + escapeHTML(i.name) + '">−</button>' +
+          '<span aria-live="polite">' + i.qty + '</span>' +
+          '<button type="button" data-qty="plus" data-id="' + escapeHTML(i.id) + '" aria-label="Increase quantity of ' + escapeHTML(i.name) + '">+</button>' +
+          '<button type="button" class="qty-remove" data-qty="remove" data-id="' + escapeHTML(i.id) + '" aria-label="Remove ' + escapeHTML(i.name) + ' from cart">×</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>'
+  ).join("");
+}
+
+function addToCart(id, qty = 1) {
+  const product = products.find((p) => String(p.id) === String(id));
+  if (!product) return;
+  if (product.stock <= 0) { toast("This item is currently unavailable"); return; }
+  const wanted = Math.max(1, Math.floor(Number(qty) || 1));
+  const existing = cart.find((i) => String(i.id) === String(product.id));
+  if (existing) {
+    const next = existing.qty + wanted;
+    if (next > product.stock) {
+      existing.qty = product.stock;
+      toast("Only " + product.stock + " available — cart updated");
+    } else {
+      existing.qty = next;
+      toast("Added to cart");
+    }
+  } else {
+    const start = Math.min(wanted, product.stock);
+    cart.push({ id: String(product.id), name: product.name, price: product.price, image: product.image, qty: start });
+    toast(start < wanted ? "Only " + product.stock + " available — cart updated" : "Added to cart");
+  }
+  saveCart();
+  renderCart();
+}
+
+function changeQty(id, action) {
+  const item = cart.find((i) => String(i.id) === String(id));
+  if (!item) return;
+  if (action === "plus") {
+    const product = products.find((p) => String(p.id) === String(id));
+    const limit = product ? product.stock : Infinity;
+    if (item.qty >= limit) { toast("Stock limit reached"); return; }
+    item.qty += 1;
+  } else if (action === "minus") {
+    item.qty = Math.max(1, item.qty - 1);
+  } else {
+    cart = cart.filter((i) => String(i.id) !== String(id));
+  }
+  saveCart();
+  renderCart();
+}
+
+/* ---------------- overlays (focus + escape) ---------------- */
+const openOverlays = [];
+let lastFocused = null;
+
+function focusables(root) {
+  return $$('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])', root)
+    .filter((el) => el.offsetParent !== null);
+}
+
+function openOverlay(el) {
+  if (!el) return;
+  lastFocused = document.activeElement;
+  el.classList.add("open");
+  el.setAttribute("aria-hidden", "false");
+  document.body.classList.add("no-scroll");
+  if (!openOverlays.includes(el)) openOverlays.push(el);
+  const first = focusables(el)[0];
+  if (first) setTimeout(() => first.focus(), 30);
+}
+
+function closeOverlay(el) {
+  if (!el) return;
+  el.classList.remove("open");
+  el.setAttribute("aria-hidden", "true");
+  const idx = openOverlays.indexOf(el);
+  if (idx > -1) openOverlays.splice(idx, 1);
+  if (!openOverlays.length) document.body.classList.remove("no-scroll");
+  if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+}
+
+document.addEventListener("keydown", (e) => {
+  if (!openOverlays.length) return;
+  const top = openOverlays[openOverlays.length - 1];
+  if (e.key === "Escape") {
+    e.preventDefault();
+    closeOverlay(top);
+    if (top.id === "productOverlay" && /^#product-/.test(location.hash || "")) {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch { /* ignore */ }
+    }
+    return;
+  }
+  if (e.key !== "Tab") return;
+  const list = focusables(top);
+  if (!list.length) return;
+  const first = list[0];
+  const last = list[list.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+/* ---------------- recipes ---------------- */
+const kitchenRecipes = [
+  {
+    id: "jollof", name: "Ghanaian Jollof Rice", category: "Rice dish", time: 60, level: "Intermediate", serves: 4,
+    image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1000&q=85",
+    desc: "Smoky, tomato-rich party-style rice served with your favourite sides.",
+    ingredients: [
+      ["Long-grain rice", "2", "cups"], ["Tomatoes, blended", "4", "medium"],
+      ["Tomato paste", "3", "tbsp"], ["Onion", "1", "large"],
+      ["Cooking oil", "¼", "cup"], ["Chicken stock or water", "3", "cups"],
+      ["Garlic and ginger", "1", "tbsp"], ["Curry powder and thyme", "1", "tsp each"],
+      ["Salt and pepper", "to taste", ""]
+    ],
+    steps: [
+      "Wash the rice until the water runs mostly clear, then drain.",
+      "Heat oil in a pot. Add sliced onion and cook until softened.",
+      "Stir in tomato paste, blended tomatoes, garlic and ginger. Cook until thick and the oil begins to show at the edges.",
+      "Season with curry powder, thyme, salt and pepper. Add stock and bring to a simmer.",
+      "Stir in rice, cover tightly and cook on low heat until tender, checking occasionally and adding a little water if needed.",
+      "Rest for 5–10 minutes, fluff gently and serve with chicken, fish or vegetables."
+    ]
+  },
+  {
+    id: "waakye", name: "Waakye", category: "Ghanaian staple", time: 90, level: "Easy", serves: 4,
+    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85",
+    desc: "Rice and beans cooked together; enjoy with shito, stew, gari and your preferred sides.",
+    ingredients: [
+      ["Black-eyed peas or red beans", "1", "cup"], ["Rice", "2", "cups"],
+      ["Dried waakye leaves", "1", "handful"], ["Water", "5", "cups, as needed"],
+      ["Salt", "to taste", ""]
+    ],
+    steps: [
+      "Pick over and rinse the beans. Rinse the waakye leaves.",
+      "Put beans in a pot with water and waakye leaves. Boil until the beans are partly tender.",
+      "Wash and add the rice. Add more hot water if needed so the rice can cook evenly.",
+      "Season with salt, cover and cook on low heat until the rice and beans are tender.",
+      "Remove the leaves and serve with stew, shito, gari, spaghetti, egg or fish."
+    ]
+  },
+  {
+    id: "fufu", name: "Cassava & Plantain Fufu", category: "Swallow", time: 50, level: "Intermediate", serves: 4,
+    image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85",
+    desc: "A soft, smooth Ghanaian staple that pairs beautifully with light soup or groundnut soup.",
+    ingredients: [
+      ["Cassava, peeled", "4", "medium pieces"], ["Ripe or semi-ripe plantain, peeled", "2", "medium"],
+      ["Water", "as needed", ""]
+    ],
+    steps: [
+      "Peel cassava and plantain, remove tough fibres and cut into chunks.",
+      "Boil the cassava and plantain until very soft; drain well.",
+      "Pound together in a mortar, turning and folding until smooth and stretchy. Add a little hot water only if needed.",
+      "Mould into portions with a wet bowl or hands and serve hot with soup."
+    ]
+  },
+  {
+    id: "banku", name: "Banku", category: "Fermented staple", time: 35, level: "Intermediate", serves: 4,
+    image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85",
+    desc: "A traditional fermented corn-and-cassava dough staple, often served with pepper and fish.",
+    ingredients: [
+      ["Fermented corn dough", "2", "cups"], ["Fermented cassava dough", "1", "cup"],
+      ["Water", "2–3", "cups"], ["Salt", "½", "tsp, or to taste"]
+    ],
+    steps: [
+      "Mix the corn dough and cassava dough with water in a sturdy pot until smooth.",
+      "Place over medium heat and stir continuously with a wooden spatula to prevent lumps.",
+      "As the mixture thickens, reduce the heat and keep turning and pressing the dough against the sides of the pot.",
+      "Add small splashes of hot water if it becomes too stiff before cooking through.",
+      "When smooth, firm and cooked, shape into portions using a wet bowl. Serve with grilled fish and pepper."
+    ]
+  },
+  {
+    id: "lightsoup", name: "Ghanaian Light Soup", category: "Soup", time: 70, level: "Easy", serves: 4,
+    image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85",
+    desc: "A fragrant tomato and pepper soup that is delicious with fufu, rice or other staples.",
+    ingredients: [
+      ["Chicken, fish or goat", "600", "g"], ["Tomatoes", "4", "medium"],
+      ["Onion", "2", "medium"], ["Fresh pepper", "to taste", ""],
+      ["Ginger", "1", "thumb-sized piece"], ["Garlic", "3", "cloves"],
+      ["Water or stock", "5", "cups"], ["Salt", "to taste", ""]
+    ],
+    steps: [
+      "Season the protein with salt, half the onion, ginger and garlic. Steam until it releases its juices.",
+      "Add tomatoes, remaining onion and pepper. Cook until softened.",
+      "Remove the vegetables, blend until smooth and strain if desired.",
+      "Return the blended mixture to the pot. Add water or stock and simmer until the soup is light and fragrant.",
+      "Check that the protein is fully cooked, adjust seasoning and serve hot."
+    ]
+  },
+  {
+    id: "groundnut", name: "Groundnut Soup", category: "Soup", time: 80, level: "Intermediate", serves: 4,
+    image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85",
+    desc: "A rich peanut-based soup, traditionally enjoyed with fufu, omo tuo or rice balls.",
+    ingredients: [
+      ["Unsweetened smooth peanut paste", "1", "cup"], ["Chicken or assorted meat", "600", "g"],
+      ["Tomatoes", "3", "medium"], ["Onion", "2", "medium"],
+      ["Fresh pepper", "to taste", ""], ["Ginger and garlic", "1", "tbsp"],
+      ["Water or stock", "5", "cups"], ["Salt", "to taste", ""]
+    ],
+    steps: [
+      "Season the meat with onion, ginger, garlic and salt. Steam until partly tender.",
+      "In a separate bowl, gradually mix peanut paste with warm water until pourable and smooth.",
+      "Add the peanut mixture to the pot with the meat and stir well.",
+      "Add blended tomatoes and pepper. Simmer gently, stirring regularly so the soup does not catch at the bottom.",
+      "Add water as needed and cook until the oil rises to the surface and the soup reaches your preferred consistency.",
+      "Taste, adjust seasoning and serve with fufu or rice balls."
+    ]
+  }
+];
+
+const FRACTIONS = { "¼": 0.25, "½": 0.5, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3, "⅛": 0.125 };
+
+function formatNumber(n) {
+  const rounded = Math.round(n * 100) / 100;
+  return Number.isInteger(rounded) ? String(rounded) : String(rounded);
+}
+
+/* FIX: the original destructured [amount, unit] from a [name, amount, unit]
+   tuple, so every quantity was wrong. */
+function scaleAmount(amount, factor) {
+  const raw = String(amount ?? "").trim();
+  if (!raw) return "";
+  if (/^(to taste|as needed|optional|a pinch)$/i.test(raw)) return raw;
+
+  const range = raw.match(/^(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)$/);
+  if (range) {
+    return formatNumber(Number(range[1]) * factor) + "–" + formatNumber(Number(range[2]) * factor);
+  }
+
+  let value = null;
+  if (FRACTIONS[raw] !== undefined) value = FRACTIONS[raw];
+  else if (/^\d+\s+\d\/\d$/.test(raw)) {
+    const [whole, frac] = raw.split(/\s+/);
+    const [a, b] = frac.split("/");
+    value = Number(whole) + Number(a) / Number(b);
+  } else if (/^\d+\/\d+$/.test(raw)) {
+    const [a, b] = raw.split("/");
+    value = Number(a) / Number(b);
+  } else if (/^\d+(\.\d+)?$/.test(raw)) {
+    value = Number(raw);
+  }
+
+  if (value === null) return raw;
+  return formatNumber(value * factor);
+}
+
+function renderRecipeCards() {
+  const grid = $("recipeGrid");
+  if (!grid) return;
+  grid.innerHTML = kitchenRecipes.map((r) =>
+    '<article class="recipe-card">' +
+      '<div class="recipe-photo">' +
+        '<img src="' + escapeHTML(r.image) + '" alt="' + escapeHTML(r.name) + '" loading="lazy" decoding="async" width="400" height="260" data-fallback>' +
+        '<span>' + escapeHTML(r.category) + '</span>' +
+      '</div>' +
+      '<div class="recipe-body">' +
+        '<h3>' + escapeHTML(r.name) + '</h3>' +
+        '<p>' + escapeHTML(r.desc) + '</p>' +
+        '<div class="recipe-meta">' +
+          '<span>⏱ ' + r.time + ' min</span>' +
+          '<span>👥 ' + r.serves + ' servings</span>' +
+          '<span>◉ ' + escapeHTML(r.level) + '</span>' +
+        '</div>' +
+        '<div class="recipe-actions">' +
+          '<button class="recipe-view" type="button" data-recipe="' + escapeHTML(r.id) + '">View full recipe</button>' +
+          '<button class="recipe-shop" type="button" data-recipe-shop="' + escapeHTML(r.id) + '">Shop ingredients</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>'
+  ).join("");
+}
+
+function renderRecipeDetail() {
+  const host = $("recipeDetailContent");
+  if (!host || !activeRecipe) return;
+  const r = activeRecipe;
+  const factor = recipeServings / r.serves;
+
+  host.innerHTML =
+    '<h2 id="recipeDetailTitle">' + escapeHTML(r.name) + '</h2>' +
+    '<img src="' + escapeHTML(r.image) + '" alt="' + escapeHTML(r.name) + '" data-fallback>' +
+    '<p style="color:var(--muted);font-size:13px;line-height:1.6;margin-top:10px">' + escapeHTML(r.desc) + '</p>' +
+    '<div class="recipe-meta"><span>⏱ ' + r.time + ' minutes</span><span>Difficulty: ' + escapeHTML(r.level) + '</span></div>' +
+    '<div class="serving-control">' +
+      '<strong>Servings</strong>' +
+      '<button type="button" id="servingDown" aria-label="Decrease servings">−</button>' +
+      '<strong aria-live="polite">' + recipeServings + '</strong>' +
+      '<button type="button" id="servingUp" aria-label="Increase servings">+</button>' +
+    '</div>' +
+    '<div class="recipe-detail-cols">' +
+      '<div><h3>Ingredients</h3><ul>' +
+        r.ingredients.map((item) => {
+          const [name, amount, unit] = item;
+          const scaled = scaleAmount(amount, factor);
+          return '<li>' + escapeHTML(scaled) + (unit ? " " + escapeHTML(unit) : "") + " " + escapeHTML(name) + '</li>';
+        }).join("") +
+      '</ul><button class="recipe-shop" type="button" id="detailShop" style="margin-top:12px">Shop ingredients in Bramlo</button></div>' +
+      '<div><h3>Step-by-step preparation</h3><ol>' +
+        r.steps.map((s) => '<li>' + escapeHTML(s) + '</li>').join("") +
+      '</ol></div>' +
+    '</div>';
+
+  $("servingDown").onclick = () => { recipeServings = Math.max(1, recipeServings - 1); renderRecipeDetail(); };
+  $("servingUp").onclick = () => { recipeServings = Math.min(50, recipeServings + 1); renderRecipeDetail(); };
+  $("detailShop").onclick = shopRecipeIngredients;
+}
+
+function openRecipe(id) {
+  activeRecipe = kitchenRecipes.find((r) => r.id === id) || null;
+  if (!activeRecipe) return;
+  recipeServings = activeRecipe.serves;
+  renderRecipeDetail();
+  openOverlay($("recipeOverlay"));
+}
+
+function shopRecipeIngredients() {
+  closeOverlay($("recipeOverlay"));
+  setFilter("Food & Grocery");
+  const search = $("searchInput");
+  if (search) search.value = "";
+  renderProducts();
+  $("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  toast("Showing Food & Grocery products. Search for specific ingredients.");
+}
+
+/* ---------------- filters ---------------- */
+function setFilter(value) {
+  activeFilter = value;
+  $$(".filter[data-filter]").forEach((b) => {
+    const on = b.dataset.filter === value;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+}
+
+/* ---------------- cooking timer ---------------- */
+let timerRemaining = 600;
+let timerInterval = null;
+
+function drawTimer() {
+  const el = $("timerDisplay");
+  if (!el) return;
+  const m = Math.floor(timerRemaining / 60);
+  const s = timerRemaining % 60;
+  el.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function readTimerInputs() {
+  const m = Math.max(0, Math.min(999, Number($("timerMinutes")?.value) || 0));
+  const s = Math.max(0, Math.min(59, Number($("timerSeconds")?.value) || 0));
+  return Math.floor(m * 60 + s);
+}
+
+function startTimer() {
+  if (timerInterval) return;
+  if (timerRemaining <= 0) timerRemaining = readTimerInputs();
+  if (timerRemaining <= 0) { $("timerMessage").textContent = "Enter a time greater than zero."; return; }
+  $("timerMessage").textContent = "Timer running…";
+  timerInterval = setInterval(() => {
+    timerRemaining -= 1;
+    drawTimer();
+    if (timerRemaining <= 0) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      $("timerMessage").textContent = "Time is up! Check your food.";
+      toast("Cooking timer finished!");
+    }
+  }, 1000);
+}
+
+/* ---------------- vendors ---------------- */
+const VENDOR_KEY = "nexafrik_kitchen_vendors_v1";
+const sampleVendors = [
+  { name: "Auntie Ama's Kitchen", meal: "Waakye with fish and egg", price: 45, contact: "233000000000", description: "Sample listing · Accra. Confirm today's availability and delivery." },
+  { name: "Homestyle Ghana", meal: "Fufu with light soup", price: 65, contact: "233000000000", description: "Sample listing · Ghanaian soups and traditional meals." },
+  { name: "The Jollof Spot", meal: "Party jollof with grilled chicken", price: 55, contact: "233000000000", description: "Sample listing · Lunch packs and family portions." }
+];
+
+function getVendors() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(VENDOR_KEY) || "null");
+    return Array.isArray(stored) && stored.length ? stored : sampleVendors;
+  } catch { return sampleVendors; }
+}
+
+function renderVendors() {
+  const grid = $("vendorGrid");
+  if (!grid) return;
+  grid.innerHTML = getVendors().map((v, i) =>
+    '<article class="vendor-card">' +
+      '<div class="kitchen-kicker">Food vendor</div>' +
+      '<h3>' + escapeHTML(v.name) + '</h3>' +
+      '<strong style="font-size:13px">' + escapeHTML(v.meal) + '</strong>' +
+      '<p>' + escapeHTML(v.description || "Contact vendor to confirm details.") + '</p>' +
+      '<p><b>' + fmt(v.price) + '</b></p>' +
+      '<button type="button" data-vendor="' + i + '">Order / enquire on WhatsApp</button>' +
+    '</article>'
+  ).join("");
+}
+
+/* ---------------- group import ---------------- */
+function renderGroupRequests(rows) {
+  const host = $("groupRequestList");
+  if (!host) return;
+  if (!rows || !rows.length) {
+    host.innerHTML = '<div class="group-request">No group requests yet.<small>Be the first to publish a sourcing request.</small></div>';
+    return;
+  }
+  host.innerHTML = rows.map((row) => {
+    const created = row.created_at ? new Date(row.created_at) : null;
+    const dateText = created && !isNaN(created) ? created.toLocaleDateString() : "—";
+    return '<article class="group-request">' +
+      '<strong>' + escapeHTML(row.product_name) + '</strong> <span>· Source: ' + escapeHTML(row.origin_country) + '</span>' +
+      '<small>Target quantity: ' + escapeHTML(row.target_quantity) + (row.budget_note ? " · Budget: " + escapeHTML(row.budget_note) : "") + '</small>' +
+      (row.details ? '<small>' + escapeHTML(row.details) + '</small>' : "") +
+      '<small>Status: ' + escapeHTML(row.status || "Open") + " · " + escapeHTML(dateText) + '</small>' +
+      '<button type="button" class="filter" data-interest="' + escapeHTML(row.id) + '">I\'m interested</button>' +
+    '</article>';
+  }).join("");
+}
+
+async function loadGroupRequests() {
+  const host = $("groupRequestList");
+  if (!host) return;
+  if (!sb) {
+    host.innerHTML = '<div class="group-request">Group Import needs the database connection.<small>Check your network and refresh the page.</small></div>';
+    return;
+  }
+  const { data, error } = await sb
+    .from("group_import_requests")
+    .select("id,product_name,origin_country,target_quantity,budget_note,details,status,created_at")
+    .order("created_at", { ascending: false })
+    .limit(30);
+  if (error) {
+    console.error("Group Import load error:", error);
+    host.innerHTML = '<div class="group-request">Group Import database is not set up yet.<small>Run the provided SQL setup file in Supabase SQL Editor, then refresh.</small></div>';
+    return;
+  }
+  renderGroupRequests(data || []);
+}
+
+/* ---------------- accounts ---------------- */
+function setAccountMessage(message, isError = false) {
+  const el = $("accountStatus");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.toggle("error", Boolean(isError));
+}
+
+function showSignedOut() {
+  $("authPanel")?.classList.remove("hidden");
+  $("signedInPanel")?.classList.add("hidden");
+  $("vendorPanel")?.classList.add("hidden");
+  $("adminPanel")?.classList.add("hidden");
+  setAccountMessage("Sign in or create a customer or vendor account.");
+}
+
+function showSignedIn() {
+  $("authPanel")?.classList.add("hidden");
+  $("signedInPanel")?.classList.remove("hidden");
+
+  const profile = currentProfile || {};
+  const role = profile.role || "customer";
+  const summary = $("profileSummary");
+  if (summary) {
+    summary.textContent = "Signed in as " + (profile.full_name || currentUser?.email || "Bramlo user") + " · " + role;
+  }
+
+  $("vendorPanel")?.classList.toggle("hidden", role !== "vendor");
+  $("adminPanel")?.classList.toggle("hidden", role !== "admin");
+
+  if (role === "vendor") {
+    const approved = profile.vendor_status === "approved";
+    const notice = $("vendorApprovalNotice");
+    if (notice) {
+      notice.textContent = approved
+        ? "Your vendor account is approved. You can publish products now."
+        : "Your vendor application is " + (profile.vendor_status || "pending") + ". Product uploads are available only after admin approval.";
+    }
+    $$("#productForm input, #productForm select, #productForm textarea, #productForm button")
+      .forEach((el) => { el.disabled = !approved; });
+    loadVendorProducts();
+  }
+  if (role === "admin") loadAdminDashboard();
+  setAccountMessage("You are signed in.");
+}
+
+async function refreshProfile() {
+  if (!sb) { showSignedOut(); return; }
+  const { data: sessionData, error: sessionError } = await sb.auth.getSession();
+  if (sessionError) throw sessionError;
+  if (!sessionData.session) {
+    currentUser = null;
+    currentProfile = null;
+    showSignedOut();
+    return;
+  }
+
+  const { data: userData, error: userError } = await sb.auth.getUser();
+  if (userError) throw userError;
+  currentUser = userData.user || null;
+
+  if (!currentUser) { currentProfile = null; showSignedOut(); return; }
+
+  /* FIX: .single() throws when the profile row is missing; maybeSingle is safe. */
+  const { data, error } = await sb.from("profiles").select("*").eq("id", currentUser.id).maybeSingle();
+  if (error) throw error;
+
+  if (data) {
+    currentProfile = data;
+  } else {
+    /* The signup trigger normally creates this row. If it is missing — the
+       trigger was not installed yet — create it here so the account still works. */
+    const wantsVendor = currentUser.user_metadata?.requested_role === "vendor";
+    const fallback = {
+      id: currentUser.id,
+      full_name: currentUser.user_metadata?.full_name || currentUser.email,
+      email: currentUser.email,
+      phone: currentUser.user_metadata?.phone || null,
+      role: wantsVendor ? "vendor" : "customer",
+      vendor_status: wantsVendor ? "pending" : "none",
+      business_name: currentUser.user_metadata?.business_name || null,
+      business_description: currentUser.user_metadata?.business_description || null
+    };
+    const { data: created, error: createError } = await sb
+      .from("profiles").insert(fallback).select("*").maybeSingle();
+    if (createError) {
+      console.warn("Bramlo: could not create the profile row.", createError);
+      currentProfile = fallback;
+    } else {
+      currentProfile = created || fallback;
+    }
+  }
+  showSignedIn();
+}
+
+async function loadVendorProducts() {
+  const host = $("vendorProducts");
+  if (!host) return;
+  if (!sb || !currentUser) { host.textContent = "Sign in to see your products."; return; }
+  host.textContent = "Loading your products…";
+  const { data, error } = await sb.from("products").select("*").eq("vendor_id", currentUser.id).order("created_at", { ascending: false });
+  if (error) { host.textContent = error.message; return; }
+  host.innerHTML = (data || []).length
+    ? data.map((p) => '<div class="admin-row"><span>' + escapeHTML(p.name) + " · " + escapeHTML(p.status) + " · " + fmt(p.price) + '</span><button type="button" data-vendor-delete="' + escapeHTML(p.id) + '">Delete</button></div>').join("")
+    : "No products uploaded yet.";
+}
+
+async function loadAdminDashboard() {
+  const apps = $("vendorApplications");
+  const prod = $("adminProducts");
+  if (!apps || !prod || !sb) return;
+  apps.textContent = "Loading vendor applications…";
+  prod.textContent = "Loading products…";
+
+  const [vendorsRes, itemsRes] = await Promise.all([
+    sb.from("profiles").select("*").eq("role", "vendor").order("created_at", { ascending: false }),
+    sb.from("products").select("*").order("created_at", { ascending: false })
+  ]);
+
+  apps.innerHTML = vendorsRes.error
+    ? escapeHTML(vendorsRes.error.message)
+    : (vendorsRes.data || []).length
+      ? vendorsRes.data.map((v) => '<div class="admin-row"><span>' + escapeHTML(v.full_name || "Vendor") + " · " + escapeHTML(v.business_name || "No business name") + " · " + escapeHTML(v.vendor_status || "pending") + '</span><span><button type="button" data-vendor-status="approved" data-user-id="' + escapeHTML(v.id) + '">Approve</button> <button type="button" data-vendor-status="rejected" data-user-id="' + escapeHTML(v.id) + '">Reject</button></span></div>').join("")
+      : "No vendor applications.";
+
+  prod.innerHTML = itemsRes.error
+    ? escapeHTML(itemsRes.error.message)
+    : (itemsRes.data || []).length
+      ? itemsRes.data.map((p) => '<div class="admin-row"><span>' + escapeHTML(p.name) + " · " + escapeHTML(p.status) + " · " + fmt(p.price) + '</span><button type="button" data-admin-hide="' + escapeHTML(p.id) + '">Hide</button></div>').join("")
+      : "No products yet.";
+}
+
+async function loadProducts() {
+  if (!sb) return;
+  const { data, error } = await sb.from("products").select("*").eq("status", "published").order("created_at", { ascending: false });
+  if (error) {
+    console.error("Supabase products:", error);
+    return; /* keep the seed catalogue visible */
+  }
+  /* FIX: an empty table used to wipe the whole marketplace. */
+  if (data && data.length) {
+    products = data.map((row) => normaliseProduct({
+      id: row.id, name: row.name, category: row.category, price: row.price, stock: row.stock,
+      image: (row.image_urls && row.image_urls[0]) || fallbackImage(),
+      tag: row.status === "published" ? "Vendor listing" : row.status,
+      description: row.description || ""
+    }));
+    renderProducts();
+    renderCart();
+  }
+}
+
+/* ---------------- wiring ---------------- */
+function wireUI() {
+  /* header */
+  $("accountOpen")?.addEventListener("click", () => openOverlay($("accountOverlay")));
+  $("foodVendorAccount")?.addEventListener("click", () => openOverlay($("accountOverlay")));
+  $$("[data-open-account]").forEach((b) => b.addEventListener("click", () => openOverlay($("accountOverlay"))));
+  $("accountClose")?.addEventListener("click", () => closeOverlay($("accountOverlay")));
+  $("accountOverlay")?.addEventListener("click", (e) => { if (e.target === $("accountOverlay")) closeOverlay($("accountOverlay")); });
+
+  $("cartOpen")?.addEventListener("click", () => openOverlay($("cartOverlay")));
+  $("cartClose")?.addEventListener("click", () => closeOverlay($("cartOverlay")));
+  $("cartOverlay")?.addEventListener("click", (e) => { if (e.target === $("cartOverlay")) closeOverlay($("cartOverlay")); });
+
+  $("recipeClose")?.addEventListener("click", () => closeOverlay($("recipeOverlay")));
+  $("recipeOverlay")?.addEventListener("click", (e) => { if (e.target === $("recipeOverlay")) closeOverlay($("recipeOverlay")); });
+
+  /* search + filters */
+  $("searchInput")?.addEventListener("input", renderProducts);
+  $("filters")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-filter]");
+    if (!btn) return;
+    setFilter(btn.dataset.filter);
+    renderProducts();
+  });
+  $$("[data-cat],[data-nav]").forEach((a) => {
+    a.addEventListener("click", () => {
+      const value = a.dataset.cat || a.dataset.nav;
+      if (!value) return;
+      setFilter(value);
+      renderProducts();
+    });
+  });
+
+  /* product grid */
+  $("productGrid")?.addEventListener("click", (e) => {
+    const add = e.target.closest("[data-add]");
+    if (add) { e.preventDefault(); addToCart(add.dataset.add); return; }
+    const open = e.target.closest("[data-open-product]");
+    if (open) { e.preventDefault(); openProduct(open.dataset.openProduct); }
+  });
+
+  /* product detail */
+  const closeProduct = () => {
+    closeOverlay($("productOverlay"));
+    if (/^#product-/.test(location.hash || "")) {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch { /* ignore */ }
+    }
+  };
+  $("productClose")?.addEventListener("click", closeProduct);
+  $("productOverlay")?.addEventListener("click", (e) => { if (e.target === $("productOverlay")) closeProduct(); });
+
+  /* cart */
+  $("cartItems")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-qty]");
+    if (!btn) return;
+    changeQty(btn.dataset.id, btn.dataset.qty);
+  });
+
+  /* currency */
+  const select = $("currencySelect");
+  if (select) {
+    select.value = displayCurrency;
+    select.addEventListener("change", () => {
+      displayCurrency = select.value;
+      try { localStorage.setItem(CURRENCY_KEY, displayCurrency); } catch { /* ignore */ }
+      renderProducts();
+      renderCart();
+      renderVendors();
+      if (activeProduct) renderProductDetail();
+      toast("Prices now displayed in " + displayCurrency + (ratesAreLive ? "." : " (estimated rates)."));
+    });
+  }
+
+  /* recipes */
+  $("recipeGrid")?.addEventListener("click", (e) => {
+    const view = e.target.closest("[data-recipe]");
+    const shop = e.target.closest("[data-recipe-shop]");
+    if (view) openRecipe(view.dataset.recipe);
+    else if (shop) { openRecipe(shop.dataset.recipeShop); }
+  });
+  $("shopGroceries")?.addEventListener("click", () => {
+    setFilter("Food & Grocery");
+    const search = $("searchInput");
+    if (search) search.value = "";
+    renderProducts();
+    $("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  /* timer */
+  $("timerStart")?.addEventListener("click", startTimer);
+  $("timerPause")?.addEventListener("click", () => {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      $("timerMessage").textContent = "Timer paused.";
+    }
+  });
+  $("timerReset")?.addEventListener("click", () => {
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = null;
+    timerRemaining = readTimerInputs();
+    drawTimer();
+    $("timerMessage").textContent = "Timer reset.";
+  });
+  ["timerMinutes", "timerSeconds"].forEach((id) => {
+    $(id)?.addEventListener("change", () => {
+      if (!timerInterval) { timerRemaining = readTimerInputs(); drawTimer(); }
+    });
+  });
+
+  /* vendors */
+  $("vendorGrid")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-vendor]");
+    if (!btn) return;
+    const vendor = getVendors()[Number(btn.dataset.vendor)];
+    if (!vendor) return;
+    const number = String(vendor.contact || "").replace(/\D/g, "");
+    if (!number || number === "233000000000") {
+      toast("Vendor must add a valid WhatsApp number before orders can be sent.");
+      return;
+    }
+    const text = "Hello " + vendor.name + ", I would like to order " + vendor.meal + ". Please confirm availability, delivery and payment details.";
+    window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
+
+  /* checkout */
+  $("checkoutBtn")?.addEventListener("click", async () => {
+    if (!cart.length) { toast("Your cart is empty"); return; }
+    const method = document.querySelector('input[name="payment"]:checked')?.value || "WhatsApp";
+
+    if (method === "WhatsApp") {
+      const number = CONFIG.whatsappNumber.replace(/\D/g, "");
+      if (number === "233000000000") { toast("Set your WhatsApp business number in CONFIG first"); return; }
+      window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(orderMessage()), "_blank", "noopener");
+      return;
+    }
+    if (method === "Facebook Messenger") {
+      if (CONFIG.facebookMessengerUrl === "https://m.me/") { toast("Set your Facebook Messenger page link in CONFIG first"); return; }
+      window.open(CONFIG.facebookMessengerUrl, "_blank", "noopener");
+      return;
+    }
+    if (!CONFIG.paystackBackendEndpoint) {
+      toast("Paystack MoMo/card checkout needs a secure backend endpoint to be configured.");
+      return;
+    }
+    try {
+      const response = await fetch(CONFIG.paystackBackendEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: cart.map((i) => ({ id: i.id, name: i.name, qty: i.qty })),
+          paymentMethod: method,
+          amount: cartTotal(),
+          currency: "GHS"
+        })
+      });
+      const data = await response.json();
+      if (data.authorization_url) window.location.href = data.authorization_url;
+      else toast(data.message || "Checkout endpoint returned no payment link");
+    } catch {
+      toast("Could not reach the payment backend. Please try again or order by chat.");
+    }
+  });
+
+  $("facebookBtn")?.addEventListener("click", () => {
+    if (CONFIG.facebookMessengerUrl === "https://m.me/") { toast("Set your Facebook Messenger page link in CONFIG first"); return; }
+    window.open(CONFIG.facebookMessengerUrl, "_blank", "noopener");
+  });
+
+  /* newsletter — honest: nothing is sent */
+  $("newsletter")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const note = $("newsletterNote");
+    if (note) note.textContent = "Thanks — but newsletter delivery is not connected yet, so nothing was sent.";
+    toast("Newsletter delivery is not connected yet.");
+    e.target.reset();
+  });
+
+  /* auth tabs */
+  $("showSignIn")?.addEventListener("click", () => {
+    $("signInForm")?.classList.remove("hidden");
+    $("signUpForm")?.classList.add("hidden");
+    $("showSignIn")?.classList.add("active");
+    $("showSignIn")?.setAttribute("aria-pressed", "true");
+    $("showSignUp")?.classList.remove("active");
+    $("showSignUp")?.setAttribute("aria-pressed", "false");
+  });
+  $("showSignUp")?.addEventListener("click", () => {
+    $("signUpForm")?.classList.remove("hidden");
+    $("signInForm")?.classList.add("hidden");
+    $("showSignUp")?.classList.add("active");
+    $("showSignUp")?.setAttribute("aria-pressed", "true");
+    $("showSignIn")?.classList.remove("active");
+    $("showSignIn")?.setAttribute("aria-pressed", "false");
+  });
+
+  /* sign in */
+  $("signInForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!sb) { setAccountMessage("Account service is unavailable. Check your connection and refresh.", true); return; }
+    const button = e.submitter || e.target.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
+    try {
+      const { error } = await sb.auth.signInWithPassword({
+        email: $("signInEmail").value.trim(),
+        password: $("signInPassword").value
+      });
+      if (error) throw error;
+      await refreshProfile();
+    } catch (err) {
+      setAccountMessage(err.message || "Sign-in failed.", true);
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+
+  /* sign up */
+  $("signUpForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!sb) { setAccountMessage("Account service is unavailable. Check your connection and refresh.", true); return; }
+    const button = e.submitter || e.target.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
+    const role = $("signUpRole").value;
+    const metadata = {
+      requested_role: role,
+      full_name: $("signUpName").value.trim(),
+      business_name: $("signUpBusiness").value.trim(),
+      phone: $("signUpPhone").value.trim(),
+      business_description: $("signUpDescription").value.trim()
+    };
+    try {
+      const redirect = /^https?:$/.test(location.protocol) ? location.origin : undefined;
+      const { data, error } = await sb.auth.signUp({
+        email: $("signUpEmail").value.trim(),
+        password: $("signUpPassword").value,
+        options: { data: metadata, emailRedirectTo: redirect }
+      });
+      if (error) throw error;
+      if (data.session) {
+        await refreshProfile();
+        setAccountMessage(role === "vendor" ? "Vendor application submitted. Await admin approval." : "Account created.");
+      } else {
+        setAccountMessage("Account created. Check your email to confirm the address, then sign in.");
+      }
+    } catch (err) {
+      setAccountMessage(err.message || "Account creation failed.", true);
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+
+  /* sign out */
+  $("signOutButton")?.addEventListener("click", async () => {
+    if (!sb) return;
+    const { error } = await sb.auth.signOut();
+    if (error) { setAccountMessage(error.message, true); return; }
+    currentUser = null;
+    currentProfile = null;
+    showSignedOut();
+    setAccountMessage("You have signed out.");
+  });
+
+  /* vendor product delete */
+  $("vendorProducts")?.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-vendor-delete]");
+    if (!btn || !sb || !currentUser) return;
+    const { error } = await sb.from("products").delete().eq("id", btn.dataset.vendorDelete).eq("vendor_id", currentUser.id);
+    if (error) { setAccountMessage(error.message, true); return; }
+    await loadVendorProducts();
+    await loadProducts();
+  });
+
+  /* vendor product upload */
+  $("productForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!sb) { setAccountMessage("Account service is unavailable.", true); return; }
+    if (!currentProfile || currentProfile.role !== "vendor" || currentProfile.vendor_status !== "approved") {
+      setAccountMessage("Your vendor account must be approved before uploading.", true);
+      return;
+    }
+    const button = $("productSubmit");
+    if (button) button.disabled = true;
+    try {
+      const files = Array.from($("productPhotos").files || []);
+      if (files.length > 5) throw new Error("Choose no more than five photos.");
+      const urls = [];
+      for (const file of files) {
+        if (!["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type)) {
+          throw new Error("Use JPG, PNG, WEBP or GIF photos.");
+        }
+        if (file.size > 5 * 1024 * 1024) throw new Error("Each photo must be 5 MB or smaller.");
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const unique = (crypto.randomUUID && crypto.randomUUID()) || String(Date.now()) + "-" + Math.random().toString(16).slice(2);
+        const path = currentUser.id + "/" + unique + "-" + safeName;
+        const { error: uploadError } = await sb.storage.from("product-images").upload(path, file, { upsert: false, contentType: file.type });
+        if (uploadError) throw uploadError;
+        const { data } = sb.storage.from("product-images").getPublicUrl(path);
+        urls.push(data.publicUrl);
+      }
+      const row = {
+        vendor_id: currentUser.id,
+        name: $("productName").value.trim(),
+        category: $("productCategory").value,
+        price: toBaseGHS(Number($("productPrice").value), displayCurrency),
+        stock: Number($("productStock").value),
+        description: $("productDescription").value.trim(),
+        image_urls: urls,
+        status: "published"
+      };
+      const { error } = await sb.from("products").insert(row);
+      if (error) {
+        /* The database enforces vendor approval too, so surface that clearly
+           instead of showing a raw row-level-security message. */
+        if (error.code === "42501" || /row-level security/i.test(error.message || "")) {
+          throw new Error("The database refused this listing. Your vendor account must be approved by an administrator first.");
+        }
+        throw error;
+      }
+      e.target.reset();
+      setAccountMessage("Product published successfully.");
+      await loadVendorProducts();
+      await loadProducts();
+    } catch (err) {
+      setAccountMessage(err.message || "Product upload failed.", true);
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+
+  /* admin actions */
+  $("vendorApplications")?.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-vendor-status]");
+    if (!btn || !sb) return;
+    const { error } = await sb.from("profiles").update({ vendor_status: btn.dataset.vendorStatus }).eq("id", btn.dataset.userId);
+    if (error) { setAccountMessage(error.message, true); return; }
+    setAccountMessage("Vendor status updated.");
+    await loadAdminDashboard();
+  });
+
+  $("adminProducts")?.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-admin-hide]");
+    if (!btn || !sb) return;
+    const { error } = await sb.from("products").update({ status: "hidden" }).eq("id", btn.dataset.adminHide);
+    if (error) { setAccountMessage(error.message, true); return; }
+    setAccountMessage("Product hidden.");
+    await loadAdminDashboard();
+    await loadProducts();
+  });
+
+  /* group import form */
+  $("groupImportForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!sb) { toast("Group Import needs the database connection. Check your network and refresh."); return; }
+    const submit = e.target.querySelector('button[type="submit"]');
+    if (submit) { submit.disabled = true; submit.textContent = "Saving request…"; }
+    const payload = {
+      product_name: $("groupProduct").value.trim(),
+      origin_country: $("groupOrigin").value.trim(),
+      target_quantity: Number($("groupQty").value),
+      budget_note: $("groupBudget").value.trim() || null,
+      details: $("groupDetails").value.trim() || null
+    };
+    const { error } = await sb.from("group_import_requests").insert(payload);
+    if (submit) { submit.disabled = false; submit.textContent = "Publish group request"; }
+    if (error) {
+      console.error("Group Import insert error:", error);
+      toast("Could not save. Please run the Supabase SQL setup and try again.");
+      return;
+    }
+    e.target.reset();
+    toast("Group Import request saved to Bramlo!");
+    await loadGroupRequests();
+  });
+
+  /* group interest */
+  $("groupRequestList")?.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-interest]");
+    if (!btn || !sb) return;
+    const { data: { user } } = await sb.auth.getUser();
+    if (!user) {
+      toast("Please sign in or create an account to register your interest.");
+      openOverlay($("accountOverlay"));
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "Submitting…";
+    const { error } = await sb.from("group_import_interests").insert({ request_id: btn.dataset.interest, user_id: user.id });
+    if (error) {
+      console.error("Group Import interest:", error);
+      toast(error.code === "23505" ? "You already joined this group." : "Could not submit interest. Please retry.");
+      btn.disabled = false;
+      btn.textContent = "I'm interested";
+      return;
+    }
+    btn.textContent = "Interest submitted ✓";
+    toast("Your interest has been recorded.");
+  });
+
+  /* database setup panel */
+  $("dbRecheck")?.addEventListener("click", () => { checkDatabase(); });
+  $("dbCopySql")?.addEventListener("click", async () => {
+    const sql = $("dbSql");
+    if (!sql) return;
+    try {
+      await navigator.clipboard.writeText(sql.value);
+      toast("Setup SQL copied to the clipboard");
+    } catch {
+      sql.removeAttribute("readonly");
+      sql.select();
+      sql.setAttribute("readonly", "readonly");
+      toast("Press Ctrl/Cmd + C to copy the selected SQL");
+    }
+  });
+
+  /* image fallbacks (no inline onerror attributes) */
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (img && img.tagName === "IMG" && !img.dataset.failed) {
+      img.dataset.failed = "1";
+      img.src = FALLBACK_IMAGE;
+    }
+  }, true);
+}
+
+/* ---------------- database status ---------------- */
+const DB_TABLES = [
+  { name: "profiles",               label: "Accounts & profiles" },
+  { name: "products",               label: "Vendor listings" },
+  { name: "reviews",                label: "Customer reviews" },
+  { name: "group_import_requests",  label: "Group import requests" },
+  { name: "group_import_interests", label: "Group import interest" }
+];
+
+async function checkDatabase() {
+  const host = $("dbStatus");
+  if (!host) return;
+  if (!sb) {
+    host.className = "db-status db-bad";
+    host.textContent = "Supabase is not reachable from this page, so the database cannot be checked.";
+    return;
+  }
+  host.className = "db-status";
+  host.textContent = "Checking the database…";
+
+  /* NOTE: `head: true` is NOT usable here. PostgREST answers a HEAD request
+     with 204 even when the table does not exist, so every missing table would
+     look "ready". A real GET with limit(1) returns 404 for a missing table and
+     401/403 for a permission problem — both of which are genuine failures. */
+  const results = await Promise.all(DB_TABLES.map(async (t) => {
+    const { error } = await sb.from(t.name).select("id").limit(1);
+    if (!error) return { label: t.label, ok: true, message: "" };
+
+    const code = error.code || "";
+    const raw = error.message || "unavailable";
+    let message = raw;
+    if (code === "PGRST205" || /could not find the table/i.test(raw)) {
+      message = "table missing — run the setup SQL";
+    } else if (code === "42501" || /permission denied/i.test(raw)) {
+      message = "permission denied — the setup SQL grants are missing";
+    }
+    return { label: t.label, ok: false, message };
+  }));
+
+  const missing = results.filter((r) => !r.ok);
+  host.className = "db-status " + (missing.length ? "db-bad" : "db-ok");
+  host.innerHTML = missing.length
+    ? "<strong>" + missing.length + " of " + results.length + " tables are not ready.</strong><ul>" +
+        results.map((r) => "<li>" + escapeHTML(r.label) + " — " + (r.ok ? "ready" : escapeHTML(r.message)) + "</li>").join("") +
+      "</ul>"
+    : "<strong>All " + results.length + " tables are ready.</strong> Accounts, vendor listings, group import and shared reviews are live.";
+}
+
+function orderMessage() {
+  return "Hi Bramlo! I'd like to order/book:\n\n" +
+    cart.map((i) => i.name + " × " + i.qty + " — " + fmt(i.price * i.qty)).join("\n") +
+    "\n\nTotal: " + fmt(cartTotal()) +
+    "\nPlease confirm availability, delivery/booking details and payment.";
+}
+
+/* ---------------- boot ---------------- */
+async function init() {
+  /* restore preferences */
+  try {
+    const savedCurrency = localStorage.getItem(CURRENCY_KEY);
+    if (savedCurrency && CURRENCY_META[savedCurrency]) displayCurrency = savedCurrency;
+  } catch { /* ignore */ }
+
+  loadCart();
+  products = seedProducts.map(normaliseProduct);
+
+  wireUI();
+  renderProducts();
+  renderCart();
+  renderRecipeCards();
+  renderVendors();
+  drawTimer();
+
+  const yearEl = $("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* deep link: #product-<id> opens the detail view directly */
+  const openFromHash = () => {
+    const match = /^#product-(.+)$/.exec(location.hash || "");
+    if (!match) return;
+    const id = decodeURIComponent(match[1]);
+    if (products.some((p) => String(p.id) === id)) openProduct(id);
+  };
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
+
+  refreshExchangeRates();
+
+  /* Supabase is optional: a CDN failure must not break the page. */
+  try {
+    const mod = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+    sb = mod.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey);
+  } catch (err) {
+    console.warn("Bramlo: Supabase unavailable, running in catalogue-only mode.", err);
+    setAccountMessage("Account and database features are offline right now. Browsing and the cart still work.", true);
+    return;
+  }
+
+  loadGroupRequests();
+
+  try {
+    await refreshProfile();
+  } catch (err) {
+    console.error(err);
+    setAccountMessage("Supabase connection error: " + (err.message || "Check project settings and database setup."), true);
+  }
+
+  await loadProducts();
+  await loadReviews();
+  checkDatabase();
+
+  sb.auth.onAuthStateChange(() => {
+    setTimeout(() => { refreshProfile().catch((err) => setAccountMessage(err.message, true)); }, 0);
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init, { once: true });
+} else {
+  init();
+}
+</script>
+</body>
+</html>
